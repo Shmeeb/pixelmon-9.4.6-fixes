@@ -1,0 +1,15 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.util.ConcurrentModificationException: null
+	at java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at com.pixelmonmod.pixelmon.battles.raids.data.RaidData.write(RaidData.java:440)
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.raids.OpenRaidPacket.encode(OpenRaidPacket.java:36)
+	at com.pixelmonmod.pixelmon.comm.data.PixelmonPacket.encode(PixelmonPacket.java:23)
+	at com.pixelmonmod.pixelmon.comm.PacketRegistry.encode(PacketRegistry.java:735)
+	at net.minecraft.network.codec.StreamCodec$1.encode(StreamCodec.java:25)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.writeCap(CustomPacketPayload.java:40)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.encode(CustomPacketPayload.java:47)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.encode(CustomPacketPayload.java:29)

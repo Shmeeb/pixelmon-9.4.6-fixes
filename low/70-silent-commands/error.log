@@ -1,0 +1,15 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight), logged 6 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.util.NoSuchElementException: No value present as spec failed to parse No valid specs found in : exotic
+	at com.pixelmonmod.api.parsing.ParseAttempt.get(ParseAttempt.java:53)
+	at com.pixelmonmod.pixelmon.command.impl.CompSearchCommand.searchComputerPokemon(CompSearchCommand.java:81)
+	at com.pixelmonmod.pixelmon.command.impl.CompSearchCommand.execute(CompSearchCommand.java:57)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.executeCommand(PixelCommand.java:158)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.handleExecution(PixelCommand.java:128)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.lambda$new$1(PixelCommand.java:51)
+	at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29)
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
+	at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)

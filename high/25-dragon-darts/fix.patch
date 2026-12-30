@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/DragonDarts.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/DragonDarts.java
+@@ -24,6 +24,8 @@ public class DragonDarts extends SpecialAttackBase {
+    public AttackResult applyEffectStart(PixelmonWrapper user, PixelmonWrapper target) {
+       if (user.isEffectResolving("pixelmon:dragon_darts")) {
+          return AttackResult.proceed;
++      } else if (!user.isAlive()) {
++         return AttackResult.failed;
+       } else {
+          PixelmonWrapper nextTarget = target;
+          user.inMultipleHit = true;

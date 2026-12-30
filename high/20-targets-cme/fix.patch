@@ -1,0 +1,32 @@
+--- a/com/pixelmonmod/pixelmon/battles/attacks/Attack.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/Attack.java
+@@ -815 +815 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper target : user.targets) {
++         for (PixelmonWrapper target : List.copyOf(user.targets)) {
+@@ -859 +859 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-      for (PixelmonWrapper target : user.targets) {
++      for (PixelmonWrapper target : List.copyOf(user.targets)) {
+@@ -886 +886 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper targetx : user.targets) {
++         for (PixelmonWrapper targetx : List.copyOf(user.targets)) {
+@@ -894 +894 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper targetx : user.targets) {
++         for (PixelmonWrapper targetx : List.copyOf(user.targets)) {
+@@ -924 +924 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-            for (PixelmonWrapper targetxx : user.targets) {
++            for (PixelmonWrapper targetxx : List.copyOf(user.targets)) {
+@@ -931 +931 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper targetxxx : user.targets) {
++         for (PixelmonWrapper targetxxx : List.copyOf(user.targets)) {
+@@ -935 +935 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper targetxxx : user.targets) {
++         for (PixelmonWrapper targetxxx : List.copyOf(user.targets)) {
+@@ -939 +939 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper targetxxx : user.targets) {
++         for (PixelmonWrapper targetxxx : List.copyOf(user.targets)) {
+@@ -943 +943 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-         for (PixelmonWrapper targetxxx : user.targets) {
++         for (PixelmonWrapper targetxxx : List.copyOf(user.targets)) {
+@@ -948 +948 @@ private void useAttackEffects(PixelmonWrapper user, Ability userAbility) {
+-            for (PixelmonWrapper targetxxx : user.targets) {
++            for (PixelmonWrapper targetxxx : List.copyOf(user.targets)) {

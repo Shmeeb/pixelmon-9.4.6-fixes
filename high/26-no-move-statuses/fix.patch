@@ -1,0 +1,22 @@
+--- a/com/pixelmonmod/pixelmon/battles/status/ElectricTerrain.java
++++ b/com/pixelmonmod/pixelmon/battles/status/ElectricTerrain.java
+@@ -49,7 +49,7 @@ public int[] modifyPowerAndAccuracyTarget(int power, int accuracy, PixelmonWrapp
+    @Override
+    public boolean stopsStatusChange(StatusType t, PixelmonWrapper target, PixelmonWrapper user) {
+       if (this.affectsPokemon(target) && (t == StatusType.Sleep || t == StatusType.Yawn)) {
+-         if (user != target && user.attack.getAttackCategory() == AttackCategory.STATUS) {
++         if (user != target && user.attack != null && user.attack.getAttackCategory() == AttackCategory.STATUS) {
+             target.getBattleController().sendToAll("pixelmon.effect.effectfailed", new Object[0]);
+          }
+ 
+--- a/com/pixelmonmod/pixelmon/battles/status/Taunt.java
++++ b/com/pixelmonmod/pixelmon/battles/status/Taunt.java
+@@ -30,7 +30,7 @@ public void applyEffect(PixelmonWrapper user, PixelmonWrapper target) {
+ 
+    @Override
+    public boolean canAttackThisTurn(PixelmonWrapper user, Attack a) {
+-      if (a.getAttackCategory() != AttackCategory.STATUS || a.isAttack(AttackRegistry.ME_FIRST)) {
++      if (a == null || a.getAttackCategory() != AttackCategory.STATUS || a.isAttack(AttackRegistry.ME_FIRST)) {
+          return true;
+       } else if (user.usingZ && a.getAttackCategory() == AttackCategory.STATUS && !user.hasStatus(StatusType.MultiTurn)) {
+          return true;

@@ -1,0 +1,20 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot read field "switchPokemon" because "bestChoice" is null
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.AdvancedAI.getNextMove(AdvancedAI.java:73)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAI.getNextMove(BattleAI.java:65)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.getMove(BattleParticipant.java:421)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.chooseMove(PixelmonWrapper.java:1062)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.selectAIAction(PixelmonWrapper.java:1012)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.selectAction(BattleParticipant.java:650)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:611)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:566)
+	at com.pixelmonmod.pixelmon.battles.controller.MultiLaneBattleController.update(MultiLaneBattleController.java:312)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)

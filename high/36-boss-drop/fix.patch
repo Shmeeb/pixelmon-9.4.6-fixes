@@ -1,0 +1,42 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/boss/DropSet.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/boss/DropSet.java
+@@ -122,6 +122,10 @@ public Drop(JsonObject json, JsonDeserializationContext ctx) {
+             }
+          }
+ 
++         if (item.isEmpty()) {
++            Pixelmon.LOGGER.error("Unknown item in boss drop: {}", itemString);
++         }
++
+          this.item = item;
+          JsonArray commands = json.getAsJsonArray("commands");
+          this.commands = new String[commands.size()];
+@@ -137,8 +141,8 @@ public Drop(JsonObject json, JsonDeserializationContext ctx) {
+       public Drop(FriendlyByteBuf buf) {
+          this.weight = buf.readInt();
+          this.name = buf.readUtf();
+-         this.item = buf.readJsonWithCodec(ItemStack.CODEC);
+-         if (!this.name.isEmpty()) {
++         this.item = buf.readJsonWithCodec(ItemStack.OPTIONAL_CODEC);
++         if (!this.name.isEmpty() && !this.item.isEmpty()) {
+             this.item.set(DataComponents.CUSTOM_NAME, Component.literal(this.name));
+          }
+ 
+@@ -155,7 +159,7 @@ public Drop(FriendlyByteBuf buf) {
+       public void toBuffer(FriendlyByteBuf buf) {
+          buf.writeInt(this.weight);
+          buf.writeUtf(this.name);
+-         buf.writeJsonWithCodec(ItemStack.CODEC, this.item);
++         buf.writeJsonWithCodec(ItemStack.OPTIONAL_CODEC, this.item);
+          buf.writeInt(this.commands.length);
+ 
+          for (String command : this.commands) {
+@@ -175,7 +179,7 @@ public String getName() {
+ 
+       public ItemStack getDisplayItem() {
+          ItemStack stack = this.item.copy();
+-         if (!this.name.isEmpty()) {
++         if (!this.name.isEmpty() && !stack.isEmpty()) {
+             stack.set(DataComponents.CUSTOM_NAME, Component.literal(this.getName()));
+          }
+ 

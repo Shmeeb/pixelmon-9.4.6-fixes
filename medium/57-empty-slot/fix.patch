@@ -1,0 +1,13 @@
+--- a/com/pixelmonmod/pixelmon/comm/packetHandlers/selection/SelectionResponsePacket.java
++++ b/com/pixelmonmod/pixelmon/comm/packetHandlers/selection/SelectionResponsePacket.java
+@@ -68,7 +68,9 @@ protected void handlePacket(IPayloadContext context) {
+                   List<Pokemon> selected = Lists.newArrayList();
+ 
+                   for (Integer integer : this.selected) {
+-                     selected.add(pokemon.get(integer));
++                     if (integer >= 0 && integer < pokemon.size()) {
++                        selected.add(pokemon.get(integer));
++                     }
+                   }
+ 
+                   if (selectionConsumer.getConsumer() != null) {

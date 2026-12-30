@@ -1,0 +1,17 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.util.ConcurrentModificationException: null
+	at java.util.HashMap$HashIterator.nextNode(HashMap.java:1605)
+	at java.util.HashMap$EntryIterator.next(HashMap.java:1638)
+	at java.util.HashMap$EntryIterator.next(HashMap.java:1636)
+	at com.pixelmonmod.pixelmon.api.pokedex.data.DexData.save(DexData.java:288)
+	at com.pixelmonmod.pixelmon.api.pokedex.StoredPokedex.save(StoredPokedex.java:211)
+	at com.pixelmonmod.pixelmon.api.pokedex.storage.save.impl.NBTStorageSaveAdapter.save(NBTStorageSaveAdapter.java:27)
+	at com.pixelmonmod.pixelmon.api.pokedex.storage.save.impl.PixelmonStorageAsyncScheduler.flush(PixelmonStorageAsyncScheduler.java:119)
+	at com.pixelmonmod.pixelmon.api.pokedex.storage.save.impl.PixelmonStorageAsyncScheduler.lambda$new$0(PixelmonStorageAsyncScheduler.java:43)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)

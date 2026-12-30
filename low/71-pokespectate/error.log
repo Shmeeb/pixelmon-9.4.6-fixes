@@ -1,0 +1,13 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.controller.BattleController.removeSpectator(net.minecraft.server.level.ServerPlayer)" because "battle" is null
+	at com.pixelmonmod.pixelmon.command.impl.SpectateCommand.execute(SpectateCommand.java:47)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.executeCommand(PixelCommand.java:158)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.handleExecution(PixelCommand.java:128)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.lambda$new$2(PixelCommand.java:52)
+	at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29)
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
+	at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)

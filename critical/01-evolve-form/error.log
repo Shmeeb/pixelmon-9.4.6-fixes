@@ -1,0 +1,32 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.pokemon.species.Stats.getName()" because the return value of "com.pixelmonmod.pixelmon.api.pokemon.Pokemon.getForm()" is null
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.isOriginalForm(PixelmonWrapper.java:644)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.writeChangesToOriginalPokemon(PixelmonWrapper.java:5542)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PlayerParticipant.endBattle(PlayerParticipant.java:261)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.endBattle(StandardBattleController.java:1337)
+	at com.pixelmonmod.pixelmon.battles.controller.BattleController.endBattle(BattleController.java:285)
+	at com.pixelmonmod.pixelmon.battles.controller.log.BattleLog.onCrash(BattleLog.java:191)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:574)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)
+
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.pokemon.species.Stats.getName()" because the return value of "com.pixelmonmod.pixelmon.api.pokemon.Pokemon.getForm()" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.Pokemon.writeToByteBuffer(Pokemon.java:2245)
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.clientStorage.newStorage.ClientSetPacket.encode(ClientSetPacket.java:77)
+	at com.pixelmonmod.pixelmon.comm.data.PixelmonPacket.encode(PixelmonPacket.java:23)
+	at com.pixelmonmod.pixelmon.comm.PacketRegistry.encode(PacketRegistry.java:735)
+	at net.minecraft.network.codec.StreamCodec$1.encode(StreamCodec.java:25)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.writeCap(CustomPacketPayload.java:40)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.encode(CustomPacketPayload.java:47)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.encode(CustomPacketPayload.java:29)

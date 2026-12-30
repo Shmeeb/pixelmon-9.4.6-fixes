@@ -1,0 +1,10 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.IllegalStateException: Missing id for entity in: {Type:0b}
+	at com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+	at com.mojang.serialization.DataResult.getOrThrow(DataResult.java:81)
+	at net.neoforged.neoforge.common.util.DataComponentUtil.wrapEncodingExceptions(DataComponentUtil.java:36)
+	at net.minecraft.world.item.ItemStack.save(ItemStack.java:412)
+	(called from the test mod)

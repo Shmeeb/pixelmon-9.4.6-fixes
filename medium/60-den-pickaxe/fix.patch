@@ -1,0 +1,53 @@
+--- a/com/pixelmonmod/pixelmon/entities/DenEntity.java
++++ b/com/pixelmonmod/pixelmon/entities/DenEntity.java
+@@ -62,6 +62,8 @@
+ import net.minecraft.sounds.SoundEvents;
+ import net.minecraft.sounds.SoundSource;
+ import net.minecraft.stats.Stats;
++import net.minecraft.tags.BlockTags;
++import net.minecraft.tags.TagKey;
+ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.InteractionResult;
+ import net.minecraft.world.damagesource.DamageSource;
+@@ -81,10 +83,12 @@
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.PickaxeItem;
++import net.minecraft.world.item.Tier;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.Explosion;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.biome.Biome;
++import net.minecraft.world.level.block.Block;
+ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.LightBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+@@ -407,6 +411,19 @@ private boolean attemptWishingPiece(Item item, Player player, boolean consumeHel
+       }
+    }
+ 
++   private static int getHarvestLevel(Tier tier) {
++      TagKey<Block> incorrect = tier.getIncorrectBlocksForDrops();
++      if (incorrect == BlockTags.INCORRECT_FOR_NETHERITE_TOOL) {
++         return 4;
++      } else if (incorrect == BlockTags.INCORRECT_FOR_DIAMOND_TOOL) {
++         return 3;
++      } else if (incorrect == BlockTags.INCORRECT_FOR_IRON_TOOL) {
++         return 2;
++      } else {
++         return incorrect == BlockTags.INCORRECT_FOR_STONE_TOOL ? 1 : 0;
++      }
++   }
++
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+       if (source.getDirectEntity() instanceof Player
+@@ -438,7 +455,7 @@ public boolean hurt(DamageSource source, float amount) {
+ 
+                this.lastPickTime = time;
+                this.pickHits++;
+-               int rank = 7 - pick.getTier().getEnchantmentValue();
++               int rank = 7 - getHarvestLevel(pick.getTier());
+                if (this.pickHits >= rank) {
+                   this.removeAfterChangingDimensions();
+                   player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);

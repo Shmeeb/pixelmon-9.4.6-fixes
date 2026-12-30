@@ -1,0 +1,29 @@
+--- a/com/pixelmonmod/pixelmon/blocks/WarpPlateBlock.java
++++ b/com/pixelmonmod/pixelmon/blocks/WarpPlateBlock.java
+@@ -6,6 +6,8 @@
+ import com.pixelmonmod.pixelmon.api.util.helpers.BlockHelper;
+ import com.pixelmonmod.pixelmon.blocks.tileentity.WarpPlateTileEntity;
+ import net.minecraft.core.BlockPos;
++import net.minecraft.server.TickTask;
++import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.level.BlockGetter;
+ import net.minecraft.world.level.Level;
+@@ -57,7 +59,16 @@ public void entityInside(BlockState state, Level world, BlockPos pos, Entity ent
+                double x = warp.getX() + 0.5;
+                double y = warp.getY();
+                double z = warp.getZ() + 0.5;
+-               entity.teleportTo(x, y, z);
++               if (entity instanceof ServerPlayer player) {
++                  // we are inside this player's own move packet, whose handler would put them back on the plate
++                  player.server.tell(new TickTask(player.server.getTickCount(), () -> {
++                     if (!player.isRemoved()) {
++                        player.teleportTo(x, y, z);
++                     }
++                  }));
++               } else {
++                  entity.teleportTo(x, y, z);
++               }
+             }
+          }
+       }

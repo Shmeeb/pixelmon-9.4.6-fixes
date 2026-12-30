@@ -1,0 +1,29 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+io.netty.handler.codec.EncoderException: Failed to encode: Value must be within range [1;99]: 0; Item must not be minecraft:air 0 minecraft:air
+	at net.minecraft.network.FriendlyByteBuf.lambda$writeJsonWithCodec$3(FriendlyByteBuf.java:110)
+	at com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+	at net.minecraft.network.FriendlyByteBuf.writeJsonWithCodec(FriendlyByteBuf.java:110)
+	at com.pixelmonmod.pixelmon.api.pokemon.boss.DropSet$Drop.toBuffer(DropSet.java:164)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.3
+From our live server (NeoForge with Arclight), logged 20 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+io.netty.handler.codec.EncoderException: Failed to encode: Value must be within range [1;99]: 0; Item must not be minecraft:air 0 minecraft:air
+	at net.minecraft.network.FriendlyByteBuf.lambda$writeJsonWithCodec$3(FriendlyByteBuf.java:110)
+	at com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+	at net.minecraft.network.FriendlyByteBuf.writeJsonWithCodec(FriendlyByteBuf.java:110)
+	at com.pixelmonmod.pixelmon.api.pokemon.boss.DropSet$Drop.toBuffer(DropSet.java:164)
+	at com.pixelmonmod.pixelmon.api.pokemon.boss.DropSet.toBuffer(DropSet.java:88)
+	at com.pixelmonmod.pixelmon.api.pokemon.boss.BossTier.toBuffer(BossTier.java:138)
+	at com.pixelmonmod.pixelmon.api.pokemon.boss.BossTierRegistry.writeToBuffer(BossTierRegistry.java:107)
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.sync.SyncBossTiersPacket.encode(SyncBossTiersPacket.java:29)
+	at com.pixelmonmod.pixelmon.comm.PacketRegistry.encode(PacketRegistry.java:726)
+	at net.minecraft.network.codec.StreamCodec$1.encode(StreamCodec.java:25)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.writeCap(CustomPacketPayload.java:40)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.encode(CustomPacketPayload.java:47)
+	at net.minecraft.network.protocol.common.custom.CustomPacketPayload$1.encode(CustomPacketPayload.java:29)

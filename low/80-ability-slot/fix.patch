@@ -1,0 +1,14 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/Pokemon.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/Pokemon.java
+@@ -2722,6 +2722,11 @@ public void overrideAbilitySlot() {
+ 
+    private void findNewAbilitySlot(Ability ability) {
+       Abilities normalAbilities = this.getForm().getAbilities();
++      Ability[] abilities = normalAbilities.getAbilities();
++      if (!this.ha && this.slot >= 0 && this.slot < abilities.length && abilities[this.slot].equals(ability)) {
++         return;
++      }
++
+       this.slot = normalAbilities.getAbilitySlot(ability);
+       this.ha = false;
+       if (this.slot == -1) {

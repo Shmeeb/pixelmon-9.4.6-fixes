@@ -1,0 +1,16 @@
+--- a/com/pixelmonmod/pixelmon/entities/pixelmon/interactions/InteractionColorfulShake.java
++++ b/com/pixelmonmod/pixelmon/entities/pixelmon/interactions/InteractionColorfulShake.java
+@@ -23,7 +23,12 @@ public boolean processInteract(PixelmonEntity entityPixelmon, Player player, Int
+          ChatHandler.sendChat(player, "pixelmon.interaction.shake.fail", entityPixelmon.getNickname());
+          return false;
+       } else {
+-         entityPixelmon.getPokemon().increaseFriendship(itemstack.get(PixelmonDataComponents.STATS_BOOST.get()));
++         Integer boost = itemstack.get(PixelmonDataComponents.STATS_BOOST.get());
++         if (boost == null) {
++            return false;
++         }
++
++         entityPixelmon.getPokemon().increaseFriendship(boost);
+          if (!player.isCreative()) {
+             player.getItemInHand(hand).shrink(1);
+          }

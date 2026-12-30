@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/client/render/entity/renderers/smd/SMDModelLoader.java
++++ b/com/pixelmonmod/pixelmon/client/render/entity/renderers/smd/SMDModelLoader.java
+@@ -406,7 +406,7 @@ private Model readBmdModel(ResourceLocation location, DataInputStream dataInputS
+          material.add(this.readNullTerm(dataInputStream));
+       }
+ 
+-      int numTriangles = dataInputStream.readShort();
++      int numTriangles = dataInputStream.readUnsignedShort();
+ 
+       for (int k = 0; k < numTriangles; k++) {
+          String mat = material.get(dataInputStream.readByte());

@@ -1,0 +1,34 @@
+--- a/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/ShellSideArm.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/ShellSideArm.java
+@@ -7,16 +7,24 @@
+ public class ShellSideArm extends SpecialAttackBase {
+    @Override
+    public AttackResult applyEffectStart(PixelmonWrapper user, PixelmonWrapper target) {
+-      int special = user.attack.doDamageCalc(user, target, 1.0);
+-      int physical = user.attack.doDamageCalc(user, target, 1.0);
+-      if (special > physical) {
+-         user.attack.overrideAttackCategory(AttackCategory.SPECIAL);
+-         user.attack.overrideMakesContact(false);
+-      } else if (special == physical && user.bc.randomness().raw().nextRandomChance()) {
++      boolean wasSimulating = user.bc.simulateMode();
++      user.bc.simulateMode(true); // only compare: don't use up the target's Kebia Berry
++      int special;
++      int physical;
++
++      try {
+          user.attack.overrideAttackCategory(AttackCategory.SPECIAL);
+-         user.attack.overrideMakesContact(false);
++         special = user.attack.doDamageCalc(user, target, 1.0);
++         user.attack.overrideAttackCategory(AttackCategory.PHYSICAL);
++         physical = user.attack.doDamageCalc(user, target, 1.0);
++      } finally {
++         user.bc.simulateMode(wasSimulating);
+       }
+ 
++      boolean isPhysical = physical > special || physical == special && user.bc.randomness().raw().nextRandomChance();
++      user.attack.overrideAttackCategory(isPhysical ? AttackCategory.PHYSICAL : AttackCategory.SPECIAL);
++      user.attack.overrideMakesContact(isPhysical);
++
+       return AttackResult.proceed;
+    }
+ }

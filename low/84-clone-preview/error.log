@@ -1,0 +1,12 @@
+==============================================================================
+Pixelmon 9.4.4
+From a player's crash report (client). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.ClassCastException: class net.irisshaders.iris.layer.BufferSourceWrapper cannot be cast to class net.minecraft.client.renderer.MultiBufferSource$BufferSource (net.irisshaders.iris.layer.BufferSourceWrapper is in module iris@1.8.14-beta.1+mc1.21.1 of loader 'TRANSFORMER' @2c16677c; net.minecraft.client.renderer.MultiBufferSource$BufferSource is in module minecraft@1.21.1 of loader 'TRANSFORMER' @2c16677c)
+	at com.pixelmonmod.pixelmon.client.render.tileEntities.RenderTileEntityCloningMachine.render(RenderTileEntityCloningMachine.java:126)
+	at com.pixelmonmod.pixelmon.client.render.tileEntities.RenderTileEntityCloningMachine.render(RenderTileEntityCloningMachine.java:33)
+	at com.pixelmonmod.pixelmon.client.render.tileEntities.TileEntityRenderer.render(TileEntityRenderer.java:49)
+	at net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.setupAndRender(BlockEntityRenderDispatcher.java:90)
+	at net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.lambda$render$0(BlockEntityRenderDispatcher.java:79)
+	at net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.tryRender(BlockEntityRenderDispatcher.java:104)
+	at net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.render(BlockEntityRenderDispatcher.java:79)

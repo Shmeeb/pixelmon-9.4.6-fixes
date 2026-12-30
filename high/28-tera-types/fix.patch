@@ -1,0 +1,13 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
+@@ -440,7 +440,9 @@ public List<Holder<Type>> getTypes() {
+    public List<Holder<Type>> getTypes(boolean excludeAdded) {
+       List<Holder<Type>> types = new ArrayList<>(this.type);
+       if (this.terastallized) {
+-         return Collections.singletonList(this.getTeraType());
++         types.clear();
++         types.add(this.getTeraType());
++         return types;
+       } else {
+          types.removeIf(element -> this.suppressedTypes.contains(element.getKey()));
+          if (types.isEmpty()) {

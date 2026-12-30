@@ -1,0 +1,113 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a double battle between two AI trainers.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.attacks.Attack.getAttackCategory()" because "user.attack" is null
+	at com.pixelmonmod.pixelmon.battles.status.ElectricTerrain.stopsStatusChange(ElectricTerrain.java:60)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.cannotHaveStatus(PixelmonWrapper.java:4199)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.cannotHaveStatus(PixelmonWrapper.java:4160)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.addStatus(PixelmonWrapper.java:4029)
+	at com.pixelmonmod.pixelmon.battles.status.StatusPersist.addStatus(StatusPersist.java:107)
+	at com.pixelmonmod.pixelmon.battles.status.Sleep.sleep(Sleep.java:61)
+	at com.pixelmonmod.pixelmon.api.pokemon.ability.abilities.EffectSpore.applyEffectOnContactTarget(EffectSpore.java:32)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.applyContactEarly(Attack.java:1700)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.executeAttackEffectsAfterDamage(Attack.java:1567)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.dealAttackDamageAndExecuteAttackEffects(Attack.java:1249)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.useAttackEffects(Attack.java:1135)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.use(Attack.java:736)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.useAttackAndSaveMoveResults(PixelmonWrapper.java:1650)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.useAttack(PixelmonWrapper.java:1562)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.useAttack(PixelmonWrapper.java:1513)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.takeTurn(PixelmonWrapper.java:2598)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.takeTurn(StandardBattleController.java:1568)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:694)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.simulateTurn(KingfisherAI.java:1671)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.evaluateChoiceAgainstOpponentResponses(KingfisherAI.java:1109)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.chooseBestChoiceAtState(KingfisherAI.java:500)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.scoreChild(KingfisherAI.java:1341)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.evaluateChoiceAgainstOpponentResponses(KingfisherAI.java:1210)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.chooseBestChoiceAtState(KingfisherAI.java:500)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.chooseBestChoiceAtState(KingfisherAI.java:398)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.getNextMove(KingfisherAI.java:341)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAI.getNextMove(BattleAI.java:65)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.getMove(BattleParticipant.java:434)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.selectAIAction(PixelmonWrapper.java:1212)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.selectAIActions(BattleParticipant.java:688)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.selectAction(BattleParticipant.java:675)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:636)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:580)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)
+
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.attacks.Attack.getAttackCategory()" because "a" is null
+	at com.pixelmonmod.pixelmon.battles.status.Taunt.canAttackThisTurn(Taunt.java:40)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.attacks.Attack.getAttackCategory()" because "user.attack" is null
+	at com.pixelmonmod.pixelmon.battles.status.ElectricTerrain.stopsStatusChange(ElectricTerrain.java:60)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.cannotHaveStatus(PixelmonWrapper.java:3857)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.cannotHaveStatus(PixelmonWrapper.java:3818)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.addStatus(PixelmonWrapper.java:3687)
+	at com.pixelmonmod.pixelmon.battles.status.StatusPersist.addStatus(StatusPersist.java:107)
+	at com.pixelmonmod.pixelmon.battles.status.Sleep.sleep(Sleep.java:61)
+	at com.pixelmonmod.pixelmon.api.pokemon.ability.abilities.EffectSpore.applyEffectOnContactTarget(EffectSpore.java:32)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.applyContactEarly(Attack.java:1576)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.executeAttackEffectsAfterDamage(Attack.java:1443)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.dealAttackDamageAndExecuteAttackEffects(Attack.java:1164)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.useAttackEffects(Attack.java:1050)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.use(Attack.java:651)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.useAttackAndSaveMoveResults(PixelmonWrapper.java:1406)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.useAttack(PixelmonWrapper.java:1321)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.useAttack(PixelmonWrapper.java:1274)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.takeTurn(PixelmonWrapper.java:2346)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.takeTurn(StandardBattleController.java:1501)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:669)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.simulateTurn(KingfisherAI.java:588)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.evaluateChoiceAgainstOpponentResponses(KingfisherAI.java:408)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.chooseBestChoiceAtState(KingfisherAI.java:146)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.evaluateChoiceAgainstOpponentResponses(KingfisherAI.java:427)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.chooseBestChoiceAtState(KingfisherAI.java:146)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.kingfisher.KingfisherAI.getNextMove(KingfisherAI.java:66)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAI.getNextMove(BattleAI.java:65)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.getMove(BattleParticipant.java:421)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.chooseMove(PixelmonWrapper.java:1062)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.selectAIAction(PixelmonWrapper.java:1012)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.selectAction(BattleParticipant.java:650)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:611)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:566)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)
+
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.attacks.Attack.getAttackCategory()" because "a" is null
+	at com.pixelmonmod.pixelmon.battles.status.Taunt.canAttackThisTurn(Taunt.java:40)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.canAttackThisTurn(PixelmonWrapper.java:2780)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.takeTurn(PixelmonWrapper.java:2291)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.takeTurn(StandardBattleController.java:1501)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:669)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:566)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)

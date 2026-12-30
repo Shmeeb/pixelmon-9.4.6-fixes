@@ -1,0 +1,13 @@
+--- a/com/pixelmonmod/pixelmon/api/command/PixelmonCommandUtils.java
++++ b/com/pixelmonmod/pixelmon/api/command/PixelmonCommandUtils.java
+@@ -275,6 +275,10 @@ public static MutableComponent format(ChatFormatting color, String lang, Consume
+    }
+ 
+    public static MutableComponent format(TextColor color, String lang, Object... args) {
++      if (args.length == 0 && lang.equals("pixelmon.command.general.invalid")) {
++         lang = "pixelmon.command.general.invalidarguments"; // "Wrong arguments for this command."
++      }
++
+       MutableComponent message = Component.translatable(lang, args);
+       message.setStyle(message.getStyle().withColor(color));
+       return message;

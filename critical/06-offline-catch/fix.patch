@@ -1,0 +1,72 @@
+--- a/com/pixelmonmod/pixelmon/api/pokedex/ServerStoredPokedex.java
++++ b/com/pixelmonmod/pixelmon/api/pokedex/ServerStoredPokedex.java
+@@ -1,6 +1,7 @@
+ package com.pixelmonmod.pixelmon.api.pokedex;
+ 
+ import com.pixelmonmod.pixelmon.api.pokedex.data.PlayerDexData;
++import com.pixelmonmod.pixelmon.api.util.helpers.RegistryHelper;
+ import com.pixelmonmod.pixelmon.api.util.helpers.ResourceLocationHelper;
+ import com.pixelmonmod.pixelmon.comm.packetHandlers.pokedex.ClearPokedexPacket;
+ import com.pixelmonmod.tcg.api.util.helper.NetworkHelper;
+@@ -42,7 +43,7 @@ protected PokedexStorage createPokedex(ResourceKey<Pokedex> key) {
+ 
+    @Override
+    protected List<Reference<Pokedex>> getAvailablePokedexes() {
+-      RegistryAccess registryAccess = this.getOwner().registryAccess();
++      RegistryAccess registryAccess = RegistryHelper.registryAccess();
+       Registry<Pokedex> registry = registryAccess.registryOrThrow(Pokedex.REGISTRY);
+       return registry.holders().toList();
+    }
+--- a/com/pixelmonmod/tcg/api/util/helper/NetworkHelper.java
++++ b/com/pixelmonmod/tcg/api/util/helper/NetworkHelper.java
+@@ -21,10 +21,7 @@ public static void sendPacket(CustomPacketPayload packet, Player serverPlayer) {
+    }
+ 
+    public static void sendPacket(Player serverPlayer, CustomPacketPayload packet) {
+-      PacketDistributor.sendToPlayer((ServerPlayer)serverPlayer, packet);
+-      if (Pixelmon.LOG_PACKETS) {
+-         Pixelmon.LOGGER.info("Packet sent: " + packet.getClass().getSimpleName());
+-      }
++      sendPacket(packet, serverPlayer);
+    }
+ 
+    public static void sendNearbyPacket(CustomPacketPayload packet, ServerLevel level, double x, double y, double z, double radius) {
+--- a/com/pixelmonmod/pixelmon/api/util/helpers/NetworkHelper.java
++++ b/com/pixelmonmod/pixelmon/api/util/helpers/NetworkHelper.java
+@@ -22,10 +22,7 @@ public static void sendPacket(CustomPacketPayload packet, Player serverPlayer) {
+    }
+ 
+    public static void sendPacket(Player serverPlayer, CustomPacketPayload packet) {
+-      PacketDistributor.sendToPlayer((ServerPlayer)serverPlayer, packet);
+-      if (Pixelmon.LOG_PACKETS) {
+-         Pixelmon.LOGGER.info("Packet sent: " + packet.getClass().getSimpleName());
+-      }
++      sendPacket(packet, serverPlayer);
+    }
+ 
+    public static void sendNearbyPacket(CustomPacketPayload packet, ServerLevel level, double x, double y, double z, double radius) {
+--- a/com/pixelmonmod/pixelmon/entities/pokeballs/EmptyPokeBallEntity.java
++++ b/com/pixelmonmod/pixelmon/entities/pokeballs/EmptyPokeBallEntity.java
+@@ -437,6 +437,7 @@ public void tick() {
+    }
+ 
+    private void storeCapture() {
++      this.refreshOfflineThrower();
+       if (this.pixelmon != null) {
+          this.pixelmon.retrieve("PokemonCaught");
+       }
+@@ -471,7 +472,14 @@ private void storeCapture() {
+       }
+    }
+ 
++   private void refreshOfflineThrower() {
++      if (this.thrower instanceof ServerPlayer player && player.hasDisconnected()) {
++         player.invalidateCache();
++      }
++   }
++
+    protected void catchPokemon() {
++      this.refreshOfflineThrower();
+       if (!this.isBattleThrown && this.pokemon != null && this.pokemon.getBattleController() != null) {
+          boolean inBattle = this.pokemon.getBattleController().checkValid();
+          if (inBattle) {

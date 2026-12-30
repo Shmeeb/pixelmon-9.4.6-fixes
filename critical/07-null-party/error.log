@@ -1,0 +1,11 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight), logged 45 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.storage.PlayerPartyStorage.retrieveAll(String)" because the return value of "com.pixelmonmod.pixelmon.api.storage.StorageProxy.getPartyNow(net.minecraft.world.entity.player.Player)" is null
+	at com.pixelmonmod.pixelmon.listener.PixelmonPlayerTracker.removePlayer(PixelmonPlayerTracker.java:123)
+	at com.pixelmonmod.pixelmon.listener.PixelmonPlayerTracker.onPlayerLogout(PixelmonPlayerTracker.java:96)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.firePlayerLoggedOut(EventHooks.java:911)
+	at net.minecraft.server.players.PlayerList.remove(PlayerList.java:361)

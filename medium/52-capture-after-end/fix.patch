@@ -1,0 +1,26 @@
+--- a/com/pixelmonmod/pixelmon/entities/pokeballs/EmptyPokeBallEntity.java
++++ b/com/pixelmonmod/pixelmon/entities/pokeballs/EmptyPokeBallEntity.java
+@@ -453,7 +453,7 @@ private void storeCapture() {
+                ((ServerPlayer)this.thrower).getPartyNow().add(this.pokemon);
+                if (this.isBattleThrown) {
+                   PlayerParticipant p = (PlayerParticipant)this.battleController.getParticipantForEntity(this.thrower);
+-                  if (this.pokemon.getPixelmonWrapper().isPresent()) {
++                  if (this.pokemon.getPixelmonWrapper().isPresent() && !this.battleController.battleEnded()) {
+                      Experience.awardExp(this.battleController.participants(), p, this.pokemon.getPixelmonWrapper().get());
+                   }
+ 
+@@ -515,8 +515,12 @@ protected void catchPokemon() {
+             }
+ 
+             BattleController bc = wrapper.getBattleController();
+-            bc.sendToAll(message);
+-            Experience.awardExp(bc.participants(), wrapper.getParticipant(), wrapper);
++            if (bc.battleEnded()) {
++               ChatHandler.sendChat(this.thrower, message);
++            } else {
++               bc.sendToAll(message);
++               Experience.awardExp(bc.participants(), wrapper.getParticipant(), wrapper);
++            }
+          }
+ 
+          this.tryApplyRibbons();

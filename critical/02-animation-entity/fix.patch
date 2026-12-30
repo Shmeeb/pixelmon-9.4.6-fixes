@@ -1,0 +1,14 @@
+--- a/com/pixelmonmod/pixelmon/api/battles/animation/action/type/model/ModelBattleAnimationAction.java
++++ b/com/pixelmonmod/pixelmon/api/battles/animation/action/type/model/ModelBattleAnimationAction.java
+@@ -93,7 +93,10 @@ public ActiveBattleAnimation play(BattleAnimationContext context) {
+             animationEntity.setBaseScale(new Vector3f(animationEntity.getScale()));
+             this.applyCurves(animationEntity, 0);
+             animation.set(ContextKeys.MODELLED_ATTACK_ANIMATION_ENTITY, animationEntity);
+-            this.transform().tick(animation);
++            if (animation.isContextAlive()) {
++               this.transform().tick(animation);
++            }
++
+             sourceEntity.level().addFreshEntity(animationEntity);
+             return animation;
+          }

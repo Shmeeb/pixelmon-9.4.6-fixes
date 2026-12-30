@@ -1,0 +1,73 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/participants/ProxyBattleParticipant.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/participants/ProxyBattleParticipant.java
+@@ -2,6 +2,7 @@
+ 
+ import com.pixelmonmod.pixelmon.api.battles.BattleEndCause;
+ import com.pixelmonmod.pixelmon.api.battles.action.BattleAction;
++import com.pixelmonmod.pixelmon.api.context.ContextKeys;
+ import com.pixelmonmod.pixelmon.api.context.StoredContext;
+ import com.pixelmonmod.pixelmon.api.pokemon.Pokemon;
+ import com.pixelmonmod.pixelmon.battles.attacks.Attack;
+@@ -50,7 +51,7 @@ public MultiLaneBattleController raidController() {
+    }
+ 
+    public PixelmonWrapper asWrapper() {
+-      return this.controlledPokemon.getFirst();
++      return this.controlledPokemon == null || this.controlledPokemon.isEmpty() ? this.allPokemon[0] : this.controlledPokemon.getFirst();
+    }
+ 
+    @Override
+@@ -127,9 +128,41 @@ public void onSwitchIn(BattleController bc, PixelmonWrapper pw) {
+    @Override
+    public void tick() {
+       super.tick();
++      this.repairLane();
+       this.syncWrapperWithRaidBoss();
+    }
+ 
++   private void repairLane() {
++      if (this.bc == null
++         || this.bc.battleEnded()
++         || this.bc.simulateMode()
++         || this.bc.isSimulatedBattle()
++         || this.allPokemon == null
++         || this.raidController.raidBossState().isDefeated()) {
++         return;
++      }
++
++      if (this.controlledPokemon.isEmpty()) {
++         PixelmonWrapper laneBoss = this.allPokemon[0];
++         laneBoss.battlePosition = 0;
++         laneBoss.onBattlefield = true;
++         laneBoss.wait = false;
++         this.controlledPokemon.add(laneBoss);
++         this.raidController.raidBossState().syncToLane(this, laneBoss);
++         this.bc.participants().forEach(BattleParticipant::updateBattlingPokemon);
++      }
++
++      // a raider that fainted to recoil, poison, weather etc. never went through onOpponentKO, so its revive timer was never started
++      for (BattleParticipant raider : this.getOpponents()) {
++         if (!raider.has(ContextKeys.RAID_REVIVE_TIMER) && raider.controlledPokemon.stream().noneMatch(PixelmonWrapper::isAlive)) {
++            PixelmonWrapper fainted = raider.getFaintedPokemon();
++            if (fainted != null) {
++               this.parent.onOpponentKO(this.raidController, fainted);
++            }
++         }
++      }
++   }
++
+    @Override
+    public void onEndTurn(BattleController bc) {
+       this.parent.onEndTurn(this.raidController);
+@@ -172,7 +205,10 @@ public float onHit(PixelmonWrapper source, float damage, DamageTypeEnum damageTy
+          return modifiedDamage;
+       } else {
+          this.syncWrapperWithRaidBoss();
+-         return this.raidController.raidBossState().applyDamage(modifiedDamage);
++         float applied = this.raidController.raidBossState().applyDamage(modifiedDamage);
++         return this.raidController.raidBossState().isDefeated()
++            ? applied
++            : Math.max(0.0F, Math.min(applied, (float)(this.asWrapper().getHealth() - 1)));
+       }
+    }
+ 

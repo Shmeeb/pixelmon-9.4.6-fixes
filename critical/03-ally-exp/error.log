@@ -1,0 +1,29 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.getParticipant()" because "pw" is null
+	at com.pixelmonmod.pixelmon.battles.controller.Experience.awardExp(Experience.java:68)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.catchPokemon(EmptyPokeBallEntity.java:553)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.tick(EmptyPokeBallEntity.java:456)
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774)
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:576)
+	at net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420)
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:54)
+
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.getParticipant()" because "pw" is null
+	at com.pixelmonmod.pixelmon.battles.controller.Experience.awardExp(Experience.java:68)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.awardExpAndRunEvent(StandardBattleController.java:1925)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.checkPokemon(StandardBattleController.java:1729)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:670)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:566)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)

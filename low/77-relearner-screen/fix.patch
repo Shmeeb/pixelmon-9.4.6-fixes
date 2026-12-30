@@ -1,0 +1,20 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/npc/RelearnerScreen.java
++++ b/com/pixelmonmod/pixelmon/client/gui/npc/RelearnerScreen.java
+@@ -92,7 +92,7 @@ public void init() {
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float mFloat) {
+       ScreenHelper.drawImageQuad(
+-         Resources.cwPanel, graphics, 2.0F, 2.0F, this.width - 6.0F, this.height - 6.0F, 0.0F, 1.0F, 1.0F, 0.0F, 1.0F, 1.0F, 1.0F, 0.75F, 2.0F
++         Resources.cwPanel, graphics, 2.0F, 2.0F, this.width - 6.0F, this.height - 6.0F, 0.0F, 1.0F, 1.0F, 0.0F, 1.0F, 1.0F, 1.0F, 0.75F, -1.0F
+       );
+       String text = I18n.get("gui.choosemoveset.relearnmove");
+       graphics.drawString(this.font, text, this.width / 2.0F - this.font.width(text) / 2.0F, this.height / 2.0F - 110.0F, 0, false);
+@@ -124,7 +124,7 @@ public void render(GuiGraphics graphics, int mouseX, int mouseY, float mFloat) {
+          }
+       }
+ 
+-      if (this.cost != null) {
++      if (this.cost != null && !this.cost.isEmpty()) {
+          text = I18n.get("gui.choosemoveset.cost");
+          graphics.drawString(this.font, text, this.width / 2.0F + 130.0F - this.font.width(text), this.height / 2.0F + 60.0F, 0, false);
+          graphics.renderItem(this.cost, this.width / 2 + 130, this.height / 2 + 55);

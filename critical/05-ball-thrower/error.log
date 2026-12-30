@@ -1,0 +1,36 @@
+==============================================================================
+Pixelmon 9.4.5
+From our test server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "net.minecraft.world.entity.player.Player.getUUID()" because "player" is null
+	at com.pixelmonmod.pixelmon.api.storage.StorageManager.getParty(StorageManager.java:139)
+	at com.pixelmonmod.pixelmon.api.storage.StorageManager.getPartyNow(StorageManager.java:127)
+	at com.pixelmonmod.pixelmon.api.storage.StorageProxy.getPartyNow(StorageProxy.java:198)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.PokeBallEntity.sendOutPokemonAndRenderBeam(PokeBallEntity.java:400)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.PokeBallEntity.whileBeamAnimationForFullPokeBallIsActive(PokeBallEntity.java:381)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.PokeBallEntity.tickOccupiedPokeBall(PokeBallEntity.java:341)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.PokeBallEntity.tick(PokeBallEntity.java:308)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.OccupiedPokeBallEntity.tick(OccupiedPokeBallEntity.java:161)
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774)
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:576)
+	at net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420)
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:54)
+
+==============================================================================
+Pixelmon 9.4.5
+From our test server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "net.minecraft.world.entity.player.Player.getUUID()" because "player" is null
+	at com.pixelmonmod.pixelmon.api.storage.StorageManager.getParty(StorageManager.java:139)
+	at com.pixelmonmod.pixelmon.api.storage.StorageManager.getPartyNow(StorageManager.java:127)
+	at com.pixelmonmod.pixelmon.api.storage.StorageProxy.getPartyNow(StorageProxy.java:198)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.onHitPixelmonEntity(EmptyPokeBallEntity.java:322)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.onHit(EmptyPokeBallEntity.java:236)
+	at net.minecraft.world.entity.projectile.Projectile.hitTargetOrDeflectSelf(Projectile.java:182)
+	at net.minecraft.world.entity.projectile.ThrowableProjectile.tick(ThrowableProjectile.java:46)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.PokeBallEntity.tick(PokeBallEntity.java:304)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.tick(EmptyPokeBallEntity.java:461)
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774)
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:576)
+	at net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420)
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:54)

@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/battles/attacks/Attack.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/Attack.java
+@@ -1854,7 +1854,7 @@ public double getTypeEffectiveness(PixelmonWrapper user, PixelmonWrapper target)
+          && (
+             !target.hasType(Type.FLYING)
+                || target.getUsableHeldItem().getHeldItemType() != EnumHeldItems.ironBall
+-               || !user.attack.getType().is(Type.GROUND)
++               || !(user.attack != null ? user.attack : this).getType().is(Type.GROUND)
+                || target.getBattleController().globalStatusController().hasStatus(StatusType.Gravity)
+                || target.hasStatus(StatusType.SmackedDown)
+          )) {

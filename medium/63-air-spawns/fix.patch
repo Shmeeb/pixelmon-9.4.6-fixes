@@ -1,0 +1,52 @@
+--- a/com/pixelmonmod/pixelmon/spawning/PlayerTrackingSpawner.java
++++ b/com/pixelmonmod/pixelmon/spawning/PlayerTrackingSpawner.java
+@@ -10,6 +10,8 @@
+ import com.pixelmonmod.pixelmon.api.spawning.archetypes.spawners.TickingSpawner;
+ import com.pixelmonmod.pixelmon.api.storage.PlayerPartyStorage;
+ import com.pixelmonmod.pixelmon.api.storage.StorageProxy;
++import com.pixelmonmod.pixelmon.api.util.helpers.RandomHelper;
++import com.pixelmonmod.pixelmon.api.world.MutableLocation;
+ import com.pixelmonmod.pixelmon.entities.SpawnLocationType;
+ import com.pixelmonmod.pixelmon.entities.pixelmon.PixelmonEntity;
+ import com.pixelmonmod.pixelmon.enums.heldItems.EnumHeldItems;
+@@ -20,6 +22,7 @@
+ import java.util.List;
+ import java.util.UUID;
+ import javax.annotation.Nullable;
++import net.minecraft.core.Direction;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.phys.AABB;
+@@ -134,6 +137,23 @@ public boolean isTrackedPlayerOnline() {
+       return this.getTrackedPlayer() != null;
+    }
+ 
++   private void applyLocationMutations(SpawnAction<?> action) {
++      MutableLocation location = action.spawnLocation.location;
++      int ground = location.pos.getY();
++      action.applyLocationMutations();
++      ServerPlayer player = this.getTrackedPlayer();
++      int radius = PixelmonConfigProxy.getSpawning().getDespawnRadius();
++      if (player != null && location.pos.getY() != ground && player.distanceToSqr(Vec3.atBottomCenterOf(location.pos)) >= radius * radius) {
++         // above the treetops it would despawn at once: fly under the leaves instead
++         int top = ground + RandomHelper.getRandomNumberBetween(8, 20);
++         location.pos.setY(ground);
++
++         while (location.pos.getY() < top && !location.world.getBlockState(location.pos.above(2)).isSolid()) {
++            location.pos.move(Direction.UP);
++         }
++      }
++   }
++
+    @Override
+    public List<SpawnAction<? extends Entity>> getSpawns(int pass) {
+       if (pass != 0) {
+@@ -144,7 +164,7 @@ public List<SpawnAction<? extends Entity>> getSpawns(int pass) {
+                      if (action == null) {
+                         return false;
+                      } else {
+-                        action.applyLocationMutations();
++                        this.applyLocationMutations((SpawnAction<?>)action);
+                         return !this.canSpawn((SpawnAction<?>)action)
+                            ? true
+                            : !action.spawnLocation

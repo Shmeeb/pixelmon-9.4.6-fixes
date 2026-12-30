@@ -1,0 +1,31 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/battles/BattleScreen.java
++++ b/com/pixelmonmod/pixelmon/client/gui/battles/BattleScreen.java
+@@ -20,6 +20,7 @@
+ import com.pixelmonmod.pixelmon.client.ClientProxy;
+ import com.pixelmonmod.pixelmon.client.ServerStorageDisplay;
+ import com.pixelmonmod.pixelmon.client.battles.animation.ClientBattleAnimationUiState;
++import com.pixelmonmod.pixelmon.client.camera.CameraEntity;
+ import com.pixelmonmod.pixelmon.client.camera.ChattableCameraScreen;
+ import com.pixelmonmod.pixelmon.client.gui.EvolveScreen;
+ import com.pixelmonmod.pixelmon.client.gui.ItemDropsScreen;
+@@ -118,6 +119,7 @@ public class BattleScreen extends ChattableCameraScreen {
+    public boolean showGlobalInfo = true;
+    public boolean devEnvDebug = false;
+    private final boolean stylised;
++   private final CameraEntity camera = ClientProxy.camera;
+    private final StylisedBattlerCard battlerCard;
+    private final StylisedInfoView fieldInfoView;
+    private final StylisedInfoView battleLogView;
+@@ -272,6 +274,12 @@ public void added() {
+    @Override
+    public void removed() {
+       super.removed();
++      // a battle screen opened in place of this one has already put its own camera here
++      if (this.bm.battleEnded && this.camera != null && ClientProxy.camera == this.camera) {
++         this.bm.resetViewEntity();
++         PixelmonOverlayScreen.isVisible = true;
++      }
++
+       if (this.bm.battleEnded && !this.bm.hasNewAttacks()) {
+          NetworkHelper.sendToServer(new BattleGuiClosedPacket());
+       }

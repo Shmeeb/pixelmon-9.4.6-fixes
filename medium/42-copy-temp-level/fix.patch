@@ -1,0 +1,14 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
+@@ -4421,6 +4421,11 @@ public PixelmonWrapper copy(BattleController battleController, BattleParticipant
+       wrapper.noteIfNeutralizingGas(wrapper.getBattleAbility(false));
+       wrapper.temporaryMoveset = this.temporaryMoveset != null ? this.temporaryMoveset.copy() : null;
+       wrapper.temporaryPokemonLevel = this.temporaryPokemonLevel;
++      if (wrapper.tempLevel) {
++         wrapper.getStats().setLevelStats(wrapper.getNature(), wrapper.getForm(), wrapper.getPokemonLevel());
++         wrapper.recalculateMaxHP();
++      }
++
+       wrapper.willUseItemInStack = this.willUseItemInStack;
+       wrapper.willUseItemPokemon = this.willUseItemPokemon;
+       wrapper.zMove = this.zMove;

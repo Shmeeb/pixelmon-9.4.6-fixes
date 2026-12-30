@@ -1,0 +1,26 @@
+--- a/com/pixelmonmod/pixelmon/command/impl/CompTakeCommand.java
++++ b/com/pixelmonmod/pixelmon/command/impl/CompTakeCommand.java
+@@ -41,8 +41,8 @@ public void execute(CommandSourceStack sender, String[] args) throws CommandSynt
+       int slot = PixelmonCommandUtils.requireInt(args[2], 1, 30, "pixelmon.command.slot", 30);
+       StoragePosition storagePosition = new StoragePosition(box - 1, slot - 1);
+       Pokemon pokemon = PixelmonCommandUtils.require(storage.get(storagePosition), "pixelmon.command.compslot.nothing", target.getName());
++      ServerPlayer senderPlayer = PixelmonCommandUtils.requireEntityPlayer(sender);
+       storage.set(pokemon.getPosition(), null);
+-      ServerPlayer senderPlayer = (ServerPlayer)sender.getEntity();
+       PixelmonCommandUtils.getComputerStorage(senderPlayer).add(pokemon);
+       sender.sendSuccess(
+          () -> PixelmonCommandUtils.format(ChatFormatting.GREEN, "pixelmon.command.comptake.success", pokemon.getLocalizedName(), args[0]), false
+--- a/com/pixelmonmod/pixelmon/command/impl/PokeTakeCommand.java
++++ b/com/pixelmonmod/pixelmon/command/impl/PokeTakeCommand.java
+@@ -29,10 +29,10 @@ public void execute(CommandSourceStack sender, String[] args) throws CommandSynt
+       PlayerPartyStorage storage = PixelmonCommandUtils.require(PixelmonCommandUtils.getPlayerStorage(target), "pixelmon.command.general.invalidplayer");
+       int slot = PixelmonCommandUtils.requireInt(args[1], 1, 6, "pixelmon.command.pokeedit.slot");
+       Pokemon pokemon = PixelmonCommandUtils.require(storage.get(slot - 1), "pixelmon.command.partyslot.nothing", target.getName());
+-      storage.set(pokemon.getPosition(), null);
+       PlayerPartyStorage selfStorage = PixelmonCommandUtils.require(
+          PixelmonCommandUtils.getPlayerStorage(PixelmonCommandUtils.requireEntityPlayer(sender)), "pixelmon.command.general.invalidplayer"
+       );
++      storage.set(pokemon.getPosition(), null);
+       selfStorage.add(pokemon);
+       sender.sendSuccess(
+          () -> PixelmonCommandUtils.format(

@@ -1,0 +1,19 @@
+--- a/com/pixelmonmod/pixelmon/api/spawning/archetypes/entities/collection/SpawnInfoCollection.java
++++ b/com/pixelmonmod/pixelmon/api/spawning/archetypes/entities/collection/SpawnInfoCollection.java
+@@ -5,7 +5,7 @@
+ import com.pixelmonmod.pixelmon.api.spawning.SpawnInfo;
+ import com.pixelmonmod.pixelmon.api.spawning.SpawnLocation;
+ import java.util.ArrayList;
+-import net.minecraft.client.resources.language.I18n;
++import net.minecraft.network.chat.Component;
+ import net.minecraft.world.entity.Entity;
+ 
+ public class SpawnInfoCollection extends SpawnInfo {
+@@ -64,6 +64,6 @@ public SpawnAction<? extends Entity> construct(AbstractSpawner spawner, SpawnLoc
+ 
+    @Override
+    public String toString() {
+-      return I18n.get(this.collectionLabel);
++      return Component.translatable(this.collectionLabel).getString();
+    }
+ }

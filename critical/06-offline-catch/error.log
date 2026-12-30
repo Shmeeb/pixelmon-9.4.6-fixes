@@ -1,0 +1,30 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "net.minecraft.server.level.ServerPlayer.registryAccess()" because the return value of "com.pixelmonmod.pixelmon.api.pokedex.ServerStoredPokedex.getOwner()" is null
+	at com.pixelmonmod.pixelmon.api.pokedex.ServerStoredPokedex.getAvailablePokedexes(ServerStoredPokedex.java:46)
+	at com.pixelmonmod.pixelmon.api.pokedex.StoredPokedex.setCaught(StoredPokedex.java:84)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "net.minecraft.server.level.ServerPlayer.registryAccess()" because the return value of "com.pixelmonmod.pixelmon.api.pokedex.ServerStoredPokedex.getOwner()" is null
+	at com.pixelmonmod.pixelmon.api.pokedex.ServerStoredPokedex.getAvailablePokedexes(ServerStoredPokedex.java:46)
+	at com.pixelmonmod.pixelmon.api.pokedex.StoredPokedex.setSeen(StoredPokedex.java:71)
+	at com.pixelmonmod.pixelmon.api.pokedex.PokedexTrigger.apply(PokedexTrigger.java:86)
+	at com.pixelmonmod.pixelmon.api.npc.interaction.event.InteractionEventDispatcher.dispatchRegistry(InteractionEventDispatcher.java:61)
+	at com.pixelmonmod.pixelmon.api.npc.interaction.event.InteractionEvent.trigger(InteractionEvent.java:94)
+	at com.pixelmonmod.pixelmon.api.npc.interaction.event.ListeningEventLogic.triggerInteraction(ListeningEventLogic.java:27)
+	at com.pixelmonmod.pixelmon.api.npc.interaction.event.type.OutsideBattleCapturePokemonInteractionEventLogic.onBattleStarted(OutsideBattleCapturePokemonInteractionEventLogic.java:49)
+	at net.neoforged.bus.SubscribeEventListener.invoke(SubscribeEventListener.java:50)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.catchPokemon(EmptyPokeBallEntity.java:526)
+	at com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity.tick(EmptyPokeBallEntity.java:456)
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774)
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:576)
+	at net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420)
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:54)

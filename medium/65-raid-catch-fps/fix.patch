@@ -1,0 +1,29 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/raids/RaidCatchScreen.java
++++ b/com/pixelmonmod/pixelmon/client/gui/raids/RaidCatchScreen.java
+@@ -54,7 +54,7 @@ public class RaidCatchScreen extends Screen {
+    private boolean pcFull = false;
+    private boolean inCatchAnimation = false;
+    private int shakes = 0;
+-   private int ticker = 0;
++   private float ticker = 0.0F;
+    private int delay = -1;
+    private boolean shakeSound = false;
+    private boolean shouldRefresh = false;
+@@ -343,7 +343,7 @@ public void render(GuiGraphics matrix, int mouseX, int mouseY, float partialTick
+                   }
+ 
+                   if (this.delay > 0) {
+-                     this.delay = (int)(this.delay - ms);
++                     this.delay = (int)Math.max(0L, this.delay - ms);
+                      tick = false;
+                   }
+ 
+@@ -371,7 +371,7 @@ public void render(GuiGraphics matrix, int mouseX, int mouseY, float partialTick
+                matrix.pose().mulPose(QuaternionHelper.fromEuler(angle, 0.0F, 0.0F, 1.0F));
+                matrix.pose().translate(-8.0F, -16.0F, 0.0F);
+                if (tick) {
+-                  this.ticker = (int)(this.ticker + ms / 2.5);
++                  this.ticker += ms / 2.5F;
+                }
+             } else {
+                this.inCatchAnimation = false;

@@ -1,0 +1,29 @@
+--- a/com/pixelmonmod/pixelmon/comm/packetHandlers/npc/ShopTransactionPacket.java
++++ b/com/pixelmonmod/pixelmon/comm/packetHandlers/npc/ShopTransactionPacket.java
+@@ -123,7 +123,7 @@ private void sellItem(ServerPlayer player, ShopBuilder shop, ShopItem item) {
+             ItemStack sellStack = item.itemStack().copy();
+             sellStack.setCount(this.amount);
+             ShopEvent.Sell.Pre pre = new ShopEvent.Sell.Pre(player, shop, sellStack);
+-            if (!Pixelmon.EVENT_BUS.post(pre).isCanceled()) {
++            if (!Pixelmon.EVENT_BUS.post(pre).isCanceled() && this.countItems(player, item) >= this.amount) {
+                BankAccount bank = BankAccountProxy.getBankAccountNow(player);
+                BigDecimal total = BigDecimal.valueOf((long)this.amount).multiply(BigDecimal.valueOf(item.sellPrice()));
+                if (total.compareTo(BigDecimal.valueOf(Double.MAX_VALUE)) >= 0) {
+@@ -133,7 +133,7 @@ private void sellItem(ServerPlayer player, ShopBuilder shop, ShopItem item) {
+                   bank.add(item.sellPrice() * this.amount);
+                   Inventory playerInv = player.getInventory();
+ 
+-                  for (int i = 0; i < playerInv.getContainerSize(); i++) {
++                  for (int i = 0; i < playerInv.items.size(); i++) {
+                      ItemStack inventoryItem = playerInv.getItem(i);
+                      if (item.canSell(inventoryItem)) {
+                         if (inventoryItem.getCount() >= remainingToTaken) {
+@@ -169,7 +169,7 @@ private void sellItem(ServerPlayer player, ShopBuilder shop, ShopItem item) {
+    private int countItems(ServerPlayer player, ShopItem shopItem) {
+       int count = 0;
+ 
+-      for (ItemStack inventoryItem : player.inventoryMenu.getItems()) {
++      for (ItemStack inventoryItem : player.getInventory().items) {
+          if (shopItem.canSell(inventoryItem)) {
+             count += inventoryItem.getCount();
+          }

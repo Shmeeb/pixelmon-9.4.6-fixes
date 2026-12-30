@@ -1,0 +1,48 @@
+--- a/com/pixelmonmod/pixelmon/entities/pokeballs/EmptyPokeBallEntity.java
++++ b/com/pixelmonmod/pixelmon/entities/pokeballs/EmptyPokeBallEntity.java
+@@ -436,6 +436,13 @@ public void tick() {
+       }
+    }
+ 
++   public void finishPendingCapture() {
++      if (this.capturedPokemon && !this.isRemoved()) {
++         this.storeCapture();
++         this.discard();
++      }
++   }
++
+    private void storeCapture() {
+       if (this.pixelmon != null) {
+          this.pixelmon.retrieve("PokemonCaught");
+--- a/com/pixelmonmod/pixelmon/listener/PixelmonPlayerTracker.java
++++ b/com/pixelmonmod/pixelmon/listener/PixelmonPlayerTracker.java
+@@ -23,11 +23,13 @@
+ import com.pixelmonmod.pixelmon.comm.packetHandlers.daycare.SendEntireDayCarePacket;
+ import com.pixelmonmod.pixelmon.entities.pixelmon.drops.DropItemQueryList;
+ import com.pixelmonmod.pixelmon.entities.pixelmon.helpers.EvolutionQueryList;
++import com.pixelmonmod.pixelmon.entities.pokeballs.EmptyPokeBallEntity;
+ import com.pixelmonmod.pixelmon.enums.EnumMegaItem;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.GameRules;
++import net.minecraft.world.level.entity.EntityTypeTest;
+ import net.neoforged.bus.api.EventPriority;
+ import net.neoforged.bus.api.SubscribeEvent;
+ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+@@ -88,8 +90,13 @@ public static void onPlayerLogin(PlayerLoggedInEvent event) {
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerLoggedOutEvent event) {
+       Player player = event.getEntity();
+-      if (player instanceof ServerPlayer) {
+-         removePlayer((ServerPlayer)player, BattleEndCause.PLAYER_QUIT);
++      if (player instanceof ServerPlayer serverPlayer) {
++         for (EmptyPokeBallEntity ball : serverPlayer.serverLevel()
++            .getEntities(EntityTypeTest.forClass(EmptyPokeBallEntity.class), ball -> ball.getThrower() == serverPlayer)) {
++            ball.finishPendingCapture();
++         }
++
++         removePlayer(serverPlayer, BattleEndCause.PLAYER_QUIT);
+       }
+    }
+ 

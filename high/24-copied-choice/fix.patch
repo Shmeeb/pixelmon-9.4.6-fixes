@@ -1,0 +1,13 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/ai/MoveChoice.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/ai/MoveChoice.java
+@@ -477,6 +477,10 @@ public MoveChoice copyFor(PixelmonWrapper wrapper) {
+          return new MoveChoice(wrapper, this.switchPokemon);
+       } else {
+          Attack attack = wrapper.getMoveset().getMove(this.attack.getActualMove());
++         if (attack == null) {
++            attack = new Attack(AttackRegistry.STRUGGLE);
++         }
++
+          List<PixelmonWrapper> targets = new ArrayList<>(this.targets.size());
+ 
+          for (PixelmonWrapper target : this.targets) {

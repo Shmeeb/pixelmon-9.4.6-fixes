@@ -1,0 +1,14 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight), logged 6 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.dialogue.DialogueFactory$InputPlayerData.settings()" because the return value of "com.pixelmonmod.pixelmon.api.dialogue.DialogueFactory.getOpenDialogue(net.minecraft.server.level.ServerPlayer)" is null
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.dialogue.DialogueInputActionPacket.handlePacket(DialogueInputActionPacket.java:80)
+	at com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket.lambda$handle$0(AbstractPixelmonPacket.java:27)
+	at net.neoforged.neoforge.network.handling.ServerPayloadContext.enqueueWork(ServerPayloadContext.java:32)
+	at com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket.handle(AbstractPixelmonPacket.java:25)
+	at com.pixelmonmod.pixelmon.comm.PacketRegistry.handlePacket(PacketRegistry.java:775)
+	at net.neoforged.neoforge.network.handling.MainThreadPayloadHandler.lambda$handle$0(MainThreadPayloadHandler.java:16)
+	at net.minecraft.util.thread.BlockableEventLoop.lambda$submitAsync$0(BlockableEventLoop.java:60)
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+	at net.minecraft.server.TickTask.run(TickTask.java:18)

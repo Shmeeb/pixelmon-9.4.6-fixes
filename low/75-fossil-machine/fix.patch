@@ -1,0 +1,13 @@
+--- a/com/pixelmonmod/pixelmon/blocks/machines/FossilMachineBlock.java
++++ b/com/pixelmonmod/pixelmon/blocks/machines/FossilMachineBlock.java
+@@ -110,6 +110,10 @@ public ItemInteractionResult useItemOn(
+       if (!world.isClientSide() && hand != InteractionHand.OFF_HAND) {
+          pos = this.findBaseBlock(world, pos.mutable(), state);
+          FossilMachineTileEntity tile = BlockHelper.getTileEntity(FossilMachineTileEntity.class, world, pos);
++         if (tile == null) {
++            return ItemInteractionResult.FAIL;
++         }
++
+          Item heldItemType = null;
+          if (!heldItem.isEmpty()) {
+             heldItemType = heldItem.getItem();

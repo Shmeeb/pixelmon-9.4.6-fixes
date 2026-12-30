@@ -1,0 +1,47 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/ai/type/kingfisher/KingfisherAI.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/ai/type/kingfisher/KingfisherAI.java
+@@ -4,6 +4,7 @@
+ import com.mojang.serialization.codecs.RecordCodecBuilder;
+ import com.pixelmonmod.pixelmon.api.battles.AttackCategory;
+ import com.pixelmonmod.pixelmon.api.battles.BattleEndCause;
++import com.pixelmonmod.pixelmon.api.battles.BattleType;
+ import com.pixelmonmod.pixelmon.api.battles.attack.AttackRegistry;
+ import com.pixelmonmod.pixelmon.api.pokemon.stats.BattleStatsType;
+ import com.pixelmonmod.pixelmon.api.pokemon.type.Type;
+@@ -26,6 +27,7 @@
+ import com.pixelmonmod.pixelmon.battles.controller.ai.evaluation.settings.KingfisherSettings;
+ import com.pixelmonmod.pixelmon.battles.controller.ai.evaluation.settings.RolloutSettings;
+ import com.pixelmonmod.pixelmon.battles.controller.ai.evaluation.settings.SearchSettings;
++import com.pixelmonmod.pixelmon.battles.controller.ai.type.AdvancedAI;
+ import com.pixelmonmod.pixelmon.battles.controller.damage.AttackDamageCalculator;
+ import com.pixelmonmod.pixelmon.battles.controller.log.AttackResult;
+ import com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant;
+@@ -264,8 +266,17 @@ private String describeEvaluation(ChoiceEvaluation e, double rationality) {
+       );
+    }
+ 
++   private static boolean isMultiBattle(PixelmonWrapper pw) {
++      BattleType type = pw.getBattleController().getBattleType();
++      return type == BattleType.DOUBLE || type == BattleType.TRIPLE;
++   }
++
+    @Override
+    public MoveChoice getNextMove(PixelmonWrapper pw) {
++      if (isMultiBattle(pw)) {
++         return new AdvancedAI().getNextMove(pw);
++      }
++
+       KingfisherDebugContext debugContext = new KingfisherDebugContext(pw.getBattleController(), this.settings);
+       debugContext.pushDepth();
+       KingfisherAI.DecisionState decision = this.decision.get();
+@@ -1459,6 +1470,10 @@ private BattleController getCopiedController(BattleController controller) {
+ 
+    @Override
+    public UUID getNextSwitch(PixelmonWrapper pw) {
++      if (isMultiBattle(pw)) {
++         return new AdvancedAI().getNextSwitch(pw);
++      }
++
+       List<MoveChoice> switchOptions = pw.getLegalSwitches();
+       if (switchOptions.isEmpty()) {
+          return null;

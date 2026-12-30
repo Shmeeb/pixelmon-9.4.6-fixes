@@ -1,0 +1,49 @@
+--- a/com/pixelmonmod/pixelmon/comm/packetHandlers/dialogue/DialogueInputActionPacket.java
++++ b/com/pixelmonmod/pixelmon/comm/packetHandlers/dialogue/DialogueInputActionPacket.java
+@@ -7,6 +7,7 @@
+ import com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket;
+ import com.pixelmonmod.pixelmon.comm.data.PacketDirection;
+ import com.pixelmonmod.pixelmon.comm.data.PacketInfo;
++import java.util.Arrays;
+ import java.util.Objects;
+ import java.util.UUID;
+ import net.minecraft.client.Minecraft;
+@@ -19,6 +20,7 @@
+ public class DialogueInputActionPacket extends AbstractPixelmonPacket {
+    protected DialogueButton button;
+    protected String input;
++   private boolean unknownButton;
+ 
+    public DialogueInputActionPacket() {
+       super(true);
+@@ -50,6 +52,8 @@ public void decode(RegistryFriendlyByteBuf buf) {
+                }
+             }
+          }
++
++         this.unknownButton = this.button == null;
+       } else {
+          this.button = null;
+       }
+@@ -71,11 +75,20 @@ public void encode(RegistryFriendlyByteBuf buf) {
+ 
+    @Override
+    protected void handlePacket(IPayloadContext context) {
++      if (this.unknownButton) {
++         return; // the dialogue closed or changed between the click and now
++      }
++
+       if (this.input == null && this.button == null) {
+          Pixelmon.EVENT_BUS.post(new DialogueInputEvent.ClosedScreen((ServerPlayer)context.player()));
+       } else {
++         DialogueFactory.InputPlayerData dialogue = DialogueFactory.getOpenDialogue((ServerPlayer)context.player());
++         if (dialogue == null || this.button != null && Arrays.stream(dialogue.settings().buttons()).noneMatch(current -> current == this.button)) {
++            return;
++         }
++
+          DialogueInputEvent.Submitted submitted = new DialogueInputEvent.Submitted(
+-            (ServerPlayer)context.player(), this.button, this.input, DialogueFactory.getOpenDialogue((ServerPlayer)context.player()).settings()
++            (ServerPlayer)context.player(), this.button, this.input, dialogue.settings()
+          );
+          Pixelmon.EVENT_BUS.post(submitted);
+          if (!submitted.isCloseUI()) {

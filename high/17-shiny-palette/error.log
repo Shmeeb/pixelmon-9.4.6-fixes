@@ -1,0 +1,31 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.pokemon.species.palette.PaletteProperties.getName()" because "paletteProperties" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.Pokemon.setPalette(Pokemon.java:1569)
+	at com.pixelmonmod.api.pokemon.requirement.impl.PaletteRequirement.applyData(PaletteRequirement.java:63)
+	at com.pixelmonmod.api.pokemon.requirement.impl.PaletteRequirement.applyData(PaletteRequirement.java:16)
+	at com.pixelmonmod.api.pokemon.PokemonSpecification.create(PokemonSpecification.java:45)
+	at com.pixelmonmod.api.pokemon.PokemonSpecification.create(PokemonSpecification.java:37)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.4
+From our test server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.pokemon.species.palette.PaletteProperties.getName()" because "paletteProperties" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.Pokemon.setPalette(Pokemon.java:1513)
+	at com.pixelmonmod.api.pokemon.requirement.impl.PaletteRequirement.applyData(PaletteRequirement.java:63)
+	at com.pixelmonmod.api.pokemon.requirement.impl.PaletteRequirement.applyData(PaletteRequirement.java:16)
+	at com.pixelmonmod.api.AbstractSpecification.lambda$apply$3(AbstractSpecification.java:82)
+	at com.pixelmonmod.api.AbstractSpecification.apply(AbstractSpecification.java:91)
+	at com.pixelmonmod.pixelmon.api.command.PixelmonCommandUtils.applySpecs(PixelmonCommandUtils.java:591)
+	at com.pixelmonmod.pixelmon.command.impl.PokeEditCommand.execute(PokeEditCommand.java:41)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.executeCommand(PixelCommand.java:158)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.handleExecution(PixelCommand.java:128)
+	at com.pixelmonmod.pixelmon.command.PixelCommand.lambda$new$1(PixelCommand.java:51)
+	at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29)
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
+	at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)

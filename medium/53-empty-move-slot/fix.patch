@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/stats/Moveset.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/stats/Moveset.java
+@@ -535,7 +535,7 @@ public boolean replaceMove(RegistryValue<ImmutableAttack> oldMove, RegistryValue
+ 
+    public Attack getMove(RegistryValue<ImmutableAttack> move) {
+       for (Attack attack : this.attacks) {
+-         if (attack.isAttack(move)) {
++         if (attack != null && attack.isAttack(move)) {
+             return attack;
+          }
+       }

@@ -1,0 +1,13 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.util.NoSuchElementException: minecraft:this_entity
+	at net.minecraft.world.level.storage.loot.LootParams$Builder.getParameter(LootParams.java:101)
+	at com.pixelmonmod.pixelmon.blocks.machines.CloningMachineBlock.getDrops(CloningMachineBlock.java:110)
+	at com.pixelmonmod.pixelmon.blocks.MultiBlock.onDestroyedByPlayer(MultiBlock.java:183)
+	at com.pixelmonmod.pixelmon.blocks.machines.CloningMachineBlock.onDestroyedByPlayer(CloningMachineBlock.java:145)
+	at net.neoforged.neoforge.common.extensions.IBlockStateExtension.onDestroyedByPlayer(IBlockStateExtension.java:148)
+	at net.minecraft.server.level.ServerPlayerGameMode.removeBlock(ServerPlayerGameMode.java:297)
+	at net.minecraft.server.level.ServerPlayerGameMode.destroyBlock(ServerPlayerGameMode.java:271)
+	at net.minecraft.server.level.ServerPlayerGameMode.destroyAndAck(ServerPlayerGameMode.java:239)

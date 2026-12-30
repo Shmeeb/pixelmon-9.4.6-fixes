@@ -1,0 +1,51 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/battles/pokemonOverlays/OverlayNew.java
++++ b/com/pixelmonmod/pixelmon/client/gui/battles/pokemonOverlays/OverlayNew.java
+@@ -223,7 +223,7 @@ public PixelmonWidget getNextOpponentPokemon(OpponentElement currentlyHoveredOpp
+          }
+       }
+ 
+-      return nonFaintedOpponents.get(0);
++      return nonFaintedOpponents.isEmpty() ? null : nonFaintedOpponents.get(0);
+    }
+ 
+    @Override
+@@ -251,7 +251,7 @@ public PixelmonWidget getNextAllyPokemon(AllyElement currentlyHoveredAlly, boole
+          }
+       }
+ 
+-      return nonFaintedAllies.get(0);
++      return nonFaintedAllies.isEmpty() ? null : nonFaintedAllies.get(0);
+    }
+ 
+    @Override
+@@ -282,7 +282,7 @@ public OpponentElement getNonFaintedOpponentElement() {
+          }
+       }
+ 
+-      return this.opponents.get(0);
++      return this.opponents.isEmpty() ? null : this.opponents.get(0);
+    }
+ 
+    public AllyElement getNonFaintedAllyElement() {
+--- a/com/pixelmonmod/pixelmon/client/gui/battles/battleScreens/ChooseAttack.java
++++ b/com/pixelmonmod/pixelmon/client/gui/battles/battleScreens/ChooseAttack.java
+@@ -955,7 +955,7 @@ private void renderAttackPPAndType(GuiGraphics graphics, boolean struggle, boole
+       }
+ 
+       private boolean shouldRenderTypeEffectiveness() {
+-         if (ClientProxy.battleManager.displayedEnemyPokemon.length > 1) {
++         if (ClientProxy.battleManager.displayedEnemyPokemon.length != 1) {
+             return false;
+          } else {
+             PixelmonClientData enemyPokemon = ClientProxy.battleManager.displayedEnemyPokemon[0];
+--- a/com/pixelmonmod/pixelmon/client/gui/battles/stylised/StylisedChooseAttack.java
++++ b/com/pixelmonmod/pixelmon/client/gui/battles/stylised/StylisedChooseAttack.java
+@@ -237,7 +237,7 @@ static float plainMoveRowHeight(float u) {
+ 
+    @Nullable
+    private PixelmonClientData caughtSoleOpponent() {
+-      if (this.parent.pokemonOverlay instanceof StylisedOverlay overlay && overlay.opponents().size() == 1 && this.bm.displayedEnemyPokemon != null) {
++      if (this.parent.pokemonOverlay instanceof StylisedOverlay overlay && overlay.opponents().size() == 1 && this.bm.displayedEnemyPokemon != null && this.bm.displayedEnemyPokemon.length > 0) {
+          PixelmonClientData enemy = this.bm.displayedEnemyPokemon[0];
+          boolean known = enemy != null
+             && enemy.getBaseStats() != null

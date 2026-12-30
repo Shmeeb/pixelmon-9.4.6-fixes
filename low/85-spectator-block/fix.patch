@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/tcg/init/registry/BlockRegistration.java
++++ b/com/pixelmonmod/tcg/init/registry/BlockRegistration.java
+@@ -27,7 +27,7 @@ public class BlockRegistration {
+       "large_battle_controller", () -> new BattleControllerBlock(Properties.of().strength(1.5F, 10.0F), 4.0F)
+    );
+    public static final Supplier<Block> BATTLE_SPECTATOR = registerBlock(
+-      "battle_spectator", () -> new BattleSpectatorBlock(Properties.of().strength(1.5F, 10.0F))
++      "battle_spectator", () -> new BattleSpectatorBlock(Properties.of().noOcclusion().strength(1.5F, 10.0F))
+    );
+    public static final Supplier<Block> ESSENCE_JAR = registerBlockWithISTER(
+       "essence_jar",

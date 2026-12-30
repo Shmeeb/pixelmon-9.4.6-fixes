@@ -1,0 +1,16 @@
+--- a/com/pixelmonmod/pixelmon/battles/raids/data/RaidData.java
++++ b/com/pixelmonmod/pixelmon/battles/raids/data/RaidData.java
+@@ -427,6 +427,13 @@ public void populateWithNPCs() {
+    }
+ 
+    public void startRaid(DenEntity den) {
++      for (RaidData.RaidPlayer player : this.players) {
++         if (player.ally == null && !player.isValidPlayerFor(den)) {
++            this.abort();
++            return;
++         }
++      }
++
+       BattleController battleController = this.type.value().battleStartStrategy().start(den, this);
+       if (battleController != null) {
+          den.setInUseRaidData();

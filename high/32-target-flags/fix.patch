@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/battles/ClientBattleManager.java
++++ b/com/pixelmonmod/pixelmon/client/gui/battles/ClientBattleManager.java
+@@ -1144,7 +1144,7 @@ public void setTeamPokemon(PixelmonClientData[] data) {
+ 
+          if (!displayedOurPokemon.isEmpty() || data.length == 0) {
+             this.displayedOurPokemon = displayedOurPokemon.toArray(new PixelmonClientData[0]);
+-            this.targetted[0] = new boolean[this.displayedOurPokemon.length];
++            this.targetted[0] = new boolean[this.teamPokemon != null ? this.teamPokemon.length : this.displayedOurPokemon.length];
+ 
+             for (PixelmonClientData pig : this.displayedOurPokemon) {
+                pig.xPos = 120;

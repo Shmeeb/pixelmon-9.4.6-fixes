@@ -1,0 +1,74 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
+@@ -786,6 +786,16 @@ private boolean hasAllyThatCanAIMegaEvolve() {
+       return false;
+    }
+ 
++   public List<PixelmonWrapper> getReachableOpponents(Attack attack) {
++      return this.getOpponentPokemon().stream().filter(foe -> foe != null && foe.isAlive() && attack.canReachTarget(this, foe)).toList();
++   }
++
++   @Nullable
++   public PixelmonWrapper getRandomReachableOpponent(Attack attack) {
++      PixelmonWrapper[] foes = this.getReachableOpponents(attack).toArray(new PixelmonWrapper[0]);
++      return foes.length == 0 ? null : this.getBattleController().randomness().getRandomTarget(this, foes);
++   }
++
+    public List<PixelmonWrapper> getTargets(Attack chosenAttack) {
+       List<PixelmonWrapper> targets = new ArrayList<>();
+       if (chosenAttack == null) {
+@@ -796,6 +806,20 @@ public List<PixelmonWrapper> getTargets(Attack chosenAttack) {
+          List<PixelmonWrapper> opponentPokemon = this.participant.getOpponentPokemon();
+          boolean[][] targetted = new boolean[][]{new boolean[teamPokemon.size()], new boolean[opponentPokemon.size()]};
+          int mypos = teamPokemon.indexOf(this);
++         if (this.getBattleController().getBattleType() != BattleType.HORDE && mypos > opponentPokemon.size()) {
++            if (info.hitsAll) {
++               teamPokemon.stream().filter(ally -> chosenAttack.canReachTarget(this, ally)).forEach(targets::add);
++               targets.addAll(this.getReachableOpponents(chosenAttack));
++            } else {
++               PixelmonWrapper target = this.getRandomReachableOpponent(chosenAttack);
++               if (target != null) {
++                  targets.add(target);
++               }
++            }
++
++            return targets;
++         }
++
+          if (this.getBattleController().getBattleType() == BattleType.HORDE && info.hitsAll && info.hitsOppositeFoe && info.hitsAdjacentFoe) {
+             targets.addAll(opponentPokemon);
+             return targets;
+--- a/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/Struggle.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/Struggle.java
+@@ -8,9 +8,12 @@
+ public class Struggle extends SpecialAttackBase {
+    @Override
+    public void modifyTargets(List<PixelmonWrapper> targets, Attack a, PixelmonWrapper user) {
+-      if (user.getBattleController().getBattleType().getNumPokemon() > 1) {
+-         targets.clear();
+-         targets.add(user.getBattleController().randomness().getRandomTarget(user, user.getAdjacentOpponents().toArray(new PixelmonWrapper[0])));
++      PixelmonWrapper target = user.getBattleController().getBattleType().getNumPokemon() > 1
++         ? user.getRandomReachableOpponent(a)
++         : user.getOppositePokemon();
++      targets.clear();
++      if (target != null) {
++         targets.add(target);
+       }
+    }
+ 
+--- a/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/multiTurn/PetalDance.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/multiTurn/PetalDance.java
+@@ -15,9 +15,10 @@ public class PetalDance extends MultiTurnSpecialAttackBase {
+    public void modifyTargets(List<PixelmonWrapper> targets, Attack a, PixelmonWrapper user) {
+       if (user.getBattleController().getBattleType().getNumPokemon() > 1) {
+          targets.clear();
+-         List<PixelmonWrapper> allTargets = user.getTargets(a);
+-         PixelmonWrapper randomTarget = user.getBattleController().randomness().getRandomTarget(user, allTargets.toArray(new PixelmonWrapper[0]));
+-         targets.add(randomTarget);
++         PixelmonWrapper randomTarget = user.getRandomReachableOpponent(a);
++         if (randomTarget != null) {
++            targets.add(randomTarget);
++         }
+       }
+    }
+ 

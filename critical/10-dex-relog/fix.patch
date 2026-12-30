@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/api/pokedex/storage/impl/SimplePokeDexStorageManager.java
++++ b/com/pixelmonmod/pixelmon/api/pokedex/storage/impl/SimplePokeDexStorageManager.java
+@@ -106,7 +106,7 @@ public void onPlayerLogout(PlayerLoggedOutEvent event) {
+          future.future().cancel(true);
+       }
+ 
+-      PokedexStorage party = this.storages.remove(event.getEntity().getUUID());
++      PokedexStorage party = this.storages.get(event.getEntity().getUUID());
+       if (party != null) {
+          PokeDexStorageProxy.getSaveScheduler().save(party);
+       }

@@ -1,0 +1,59 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/species/gender/GenderProperties.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/species/gender/GenderProperties.java
+@@ -4,6 +4,7 @@
+ import com.pixelmonmod.pixelmon.api.pokemon.species.palette.PaletteProperties;
+ import com.pixelmonmod.pixelmon.api.util.helpers.RandomHelper;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Objects;
+ import java.util.function.Predicate;
+ 
+@@ -46,12 +47,21 @@ public PaletteProperties getPalette(String name) {
+       return null;
+    }
+ 
++   private static boolean isShinyOf(PaletteProperties shiny, PaletteProperties base) {
++      String shinyName = shiny.getName().toLowerCase(Locale.ROOT);
++      String baseName = base.getName().toLowerCase(Locale.ROOT);
++      return shiny.hasTag(base.getName())
++         || shinyName.equals(baseName + "shiny") // Flabébé line: redshiny
++         || shinyName.equals(baseName + "_shiny") // Vivillon: elegant_shiny
++         || shinyName.equals(baseName.split("_")[0] + "_shiny"); // Alcremie: ribbon_ruby_cream -> ribbon_shiny
++   }
++
+    public PaletteProperties getShinyVariant(PaletteProperties palette) {
+       if (palette.isShiny()) {
+          return null;
+       } else {
+          for (PaletteProperties candidate : this.palettes) {
+-            if (candidate.isShiny() && candidate.hasTag(palette.getName())) {
++            if (candidate.isShiny() && isShinyOf(candidate, palette)) {
+                return candidate;
+             }
+          }
+@@ -65,7 +75,7 @@ public PaletteProperties getNonShinyVariant(PaletteProperties palette) {
+          return null;
+       } else {
+          for (PaletteProperties candidate : this.palettes) {
+-            if (!candidate.isShiny() && palette.hasTag(candidate.getName())) {
++            if (!candidate.isShiny() && isShinyOf(palette, candidate)) {
+                return candidate;
+             }
+          }
+--- a/com/pixelmonmod/api/pokemon/requirement/impl/PaletteRequirement.java
++++ b/com/pixelmonmod/api/pokemon/requirement/impl/PaletteRequirement.java
+@@ -47,8 +47,13 @@ public void applyData(Pokemon pixelmon) {
+ 
+       GenderProperties genderProperties = form.getGenderProperties(gender);
+       PaletteProperties palette = genderProperties.getPalette(this.value);
++      if (palette == null && this.value.equalsIgnoreCase("shiny")) {
++         pixelmon.setShiny(); // picks the shiny variant of the current color
++         return;
++      }
++
+       if (palette == null) {
+-         palette = genderProperties.getPalette(this.defaultValue);
++         palette = genderProperties.getDefaultPalette();
+       }
+ 
+       pixelmon.setPalette(palette);

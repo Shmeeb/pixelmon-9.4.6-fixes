@@ -1,0 +1,19 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight), logged 5 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.IndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
+	at jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.util.Objects.checkIndex(Objects.java:385)
+	at java.util.ArrayList.get(ArrayList.java:427)
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.selection.SelectionResponsePacket.handlePacket(SelectionResponsePacket.java:89)
+	at com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket.lambda$handle$0(AbstractPixelmonPacket.java:27)
+	at net.neoforged.neoforge.network.handling.ServerPayloadContext.enqueueWork(ServerPayloadContext.java:32)
+	at com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket.handle(AbstractPixelmonPacket.java:25)
+	at com.pixelmonmod.pixelmon.comm.PacketRegistry.handlePacket(PacketRegistry.java:775)
+	at net.neoforged.neoforge.network.handling.MainThreadPayloadHandler.lambda$handle$0(MainThreadPayloadHandler.java:16)
+	at net.minecraft.util.thread.BlockableEventLoop.lambda$submitAsync$0(BlockableEventLoop.java:60)
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+	at net.minecraft.server.TickTask.run(TickTask.java:18)

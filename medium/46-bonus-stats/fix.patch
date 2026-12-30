@@ -1,0 +1,16 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/StandardBattleController.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/StandardBattleController.java
+@@ -252,12 +252,11 @@ protected void initBattle() throws IllegalStateException {
+          for (PixelmonWrapper pwx : px.controlledPokemon) {
+             pwx.addAttackers();
+             BonusStats potentialBonusStats = pwx.getBonusStats();
+-            if (potentialBonusStats.getStatModified() == null) {
++            if (potentialBonusStats.getStatModificationRank() <= 0) {
+                pwx.getBattleStats().setLoweredThisTurn(false);
+                pwx.getBattleStats().setRaisedThisTurn(false);
+             } else {
+                ApplyBonusStatsEvent.Pre applyBonusStatsEventPre = this.publishEvent(new ApplyBonusStatsEvent.Pre(this, pwx, potentialBonusStats));
+-               this.publishEvent(applyBonusStatsEventPre);
+                if (!applyBonusStatsEventPre.isCanceled()) {
+                   BonusStats bonusStats = applyBonusStatsEventPre.getBonusStats();
+                   if (bonusStats.modifyPokemon(pwx)) {

@@ -1,0 +1,14 @@
+--- a/com/pixelmonmod/pixelmon/entities/pokeballs/PokeBallEntity.java
++++ b/com/pixelmonmod/pixelmon/entities/pokeballs/PokeBallEntity.java
+@@ -232,6 +232,11 @@ protected <A> void define(Builder builder, DataSync<?, A> sync, A value) {
+ 
+    @Override
+    public void tick() {
++      if (!this.level.isClientSide && this.thrower == null) {
++         this.discard();
++         return;
++      }
++
+       super.tick();
+       if (this.level.isClientSide) {
+          this.animationTick();

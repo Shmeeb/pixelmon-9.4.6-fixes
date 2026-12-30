@@ -1,0 +1,10 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+The message `SaveToPresetPacket` builds, encoded by a test mod the way the server sends it.
+==============================================================================
+io.netty.handler.codec.EncoderException: Failed to encode: Action not allowed: OPEN_FILE translation{key='Preset saved to %s', args=[literal{trainer.json}[style={clickEvent=ClickEvent{action=OPEN_FILE, value='generated'}}]]}
+	at net.minecraft.network.codec.ByteBufCodecs$19.lambda$encode$1(ByteBufCodecs.java:311)
+	at com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+	at net.minecraft.network.codec.ByteBufCodecs$19.encode(ByteBufCodecs.java:311)
+	at net.minecraft.network.codec.ByteBufCodecs$19.encode(ByteBufCodecs.java:301)
+	(called from the test mod)

@@ -1,0 +1,72 @@
+--- a/com/pixelmonmod/pixelmon/battles/controller/participants/BattleParticipant.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/participants/BattleParticipant.java
+@@ -24,6 +24,7 @@
+ import com.pixelmonmod.pixelmon.battles.controller.ai.MoveChoice;
+ import com.pixelmonmod.pixelmon.battles.controller.context.ContextHolder;
+ import com.pixelmonmod.pixelmon.battles.status.StatusBase;
++import com.pixelmonmod.pixelmon.comm.packetHandlers.battles.BackToMainMenuPacket;
+ import com.pixelmonmod.pixelmon.comm.packetHandlers.battles.SyncBattleContextPacket;
+ import com.pixelmonmod.pixelmon.entities.pixelmon.PixelmonEntity;
+ import com.pixelmonmod.pixelmon.enums.heldItems.EnumHeldItems;
+@@ -670,6 +671,22 @@ public List<PixelmonWrapper> getTeamPokemon() {
+       return teamPokemon;
+    }
+ 
++   public boolean askForReplacementAgain(UUID pokemonUUID) {
++      PixelmonWrapper pokemon = this.getPokemonFromUUID(pokemonUUID);
++      if (pokemon == null || !pokemon.isFainted() || pokemon.newPokemonUUID != null || !this.switchingOut.contains(pokemon)) {
++         return false;
++      }
++
++      // the client still counts its first prompt as open; a menu for no Pokémon clears that
++      this.sendPacket(new BackToMainMenuPacket(List.of(), false, List.of()));
++
++      for (PixelmonWrapper fainted : this.switchingOut) {
++         this.getNextPokemon(fainted.battlePosition);
++      }
++
++      return true;
++   }
++
+    public List<PixelmonWrapper> findTargets(boolean[][] targetting) {
+       ArrayList<PixelmonWrapper> targets = new ArrayList<>();
+       List<PixelmonWrapper> teamPokemon = this.getTeamPokemon();
+--- a/com/pixelmonmod/pixelmon/api/battles/action/type/AttackBattleAction.java
++++ b/com/pixelmonmod/pixelmon/api/battles/action/type/AttackBattleAction.java
+@@ -51,6 +51,10 @@ public BattleActionType<? extends BattleAction> type() {
+ 
+    @Override
+    public boolean execute(BattleController battleController, BattleParticipant participant) {
++      if (participant.askForReplacementAgain(this.pokemonUUID)) {
++         return false;
++      }
++
+       PixelmonWrapper pixelmonWrapper = participant.getPokemonFromUUID(this.pokemonUUID);
+       if (pixelmonWrapper == null) {
+          battleController.battleLog()
+--- a/com/pixelmonmod/pixelmon/api/battles/action/type/StruggleBattleAction.java
++++ b/com/pixelmonmod/pixelmon/api/battles/action/type/StruggleBattleAction.java
+@@ -33,6 +33,10 @@ public BattleActionType<? extends BattleAction> type() {
+ 
+    @Override
+    public boolean execute(BattleController battleController, BattleParticipant participant) {
++      if (participant.askForReplacementAgain(this.pokemonUUID)) {
++         return false;
++      }
++
+       PixelmonWrapper pokemon = participant.getPokemonFromUUID(this.pokemonUUID);
+       if (pokemon != null && !pokemon.getMoveset().hasUsableAttack()) {
+          pokemon.setStruggle(participant.findTargets(this.targetting));
+--- a/com/pixelmonmod/pixelmon/api/battles/action/type/UseBagItemBattleAction.java
++++ b/com/pixelmonmod/pixelmon/api/battles/action/type/UseBagItemBattleAction.java
+@@ -47,6 +47,10 @@ public BattleActionType<? extends BattleAction> type() {
+ 
+    @Override
+    public boolean execute(BattleController battleController, BattleParticipant participant) {
++      if (participant.askForReplacementAgain(this.pokemonUUID)) {
++         return false;
++      }
++
+       if (!(participant.getEntity() instanceof ServerPlayer player)) {
+          return false;
+       } else {

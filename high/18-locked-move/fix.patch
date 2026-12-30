@@ -1,0 +1,60 @@
+--- a/com/pixelmonmod/pixelmon/api/battles/action/type/AttackBattleAction.java
++++ b/com/pixelmonmod/pixelmon/api/battles/action/type/AttackBattleAction.java
+@@ -2,14 +2,18 @@
+ 
+ import com.pixelmonmod.pixelmon.api.battles.action.BattleAction;
+ import com.pixelmonmod.pixelmon.api.battles.action.BattleActionType;
++import com.pixelmonmod.pixelmon.api.battles.attack.AttackRegistry;
+ import com.pixelmonmod.pixelmon.api.registries.PixelmonSpecies;
+ import com.pixelmonmod.pixelmon.api.storage.PlayerPartyStorage;
+ import com.pixelmonmod.pixelmon.api.util.helpers.ArrayHelper;
+ import com.pixelmonmod.pixelmon.battles.attacks.Attack;
+ import com.pixelmonmod.pixelmon.battles.controller.BattleController;
++import com.pixelmonmod.pixelmon.battles.controller.ai.MoveChoice;
+ import com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant;
+ import com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper;
+ import com.pixelmonmod.pixelmon.client.render.shader.PixelmonCodecs;
++import java.util.ArrayList;
++import java.util.List;
+ import java.util.UUID;
+ import net.minecraft.network.RegistryFriendlyByteBuf;
+ import net.minecraft.network.codec.ByteBufCodecs;
+@@ -53,8 +57,11 @@ public BattleActionType<? extends BattleAction> type() {
+    public boolean execute(BattleController battleController, BattleParticipant participant) {
+       PixelmonWrapper pixelmonWrapper = participant.getPokemonFromUUID(this.pokemonUUID);
+       if (pixelmonWrapper == null) {
+-         battleController.battleLog()
+-            .onCrash(new Exception("Invalid pokemon"), "Invalid pokemon selected! participant:" + participant.getName() + " pokemon:" + this.pokemonUUID);
++         if (participant.getPartyPokemonFromUUID(this.pokemonUUID) == null) {
++            battleController.battleLog()
++               .onCrash(new Exception("Invalid pokemon"), "Invalid pokemon selected! participant:" + participant.getName() + " pokemon:" + this.pokemonUUID);
++         }
++
+          return false;
+       } else {
+          BattleParticipant parent = pixelmonWrapper.getParticipant();
+@@ -86,6 +93,24 @@ public boolean execute(BattleController battleController, BattleParticipant part
+ 
+             Attack attack = pixelmonWrapper.getUsableSelectedAttack(this.buttonId, dynamax);
+             if (attack == null) {
++               List<MoveChoice> choices = new ArrayList<>();
++
++               for (Attack move : pixelmonWrapper.getMoveset()) {
++                  if (move != null && move.canUseMove()) {
++                     move.createMoveChoices(pixelmonWrapper, choices, false);
++                  }
++               }
++
++               if (choices.isEmpty()) {
++                  new Attack(AttackRegistry.STRUGGLE).createMoveChoices(pixelmonWrapper, choices, false);
++               }
++
++               if (!choices.isEmpty()) {
++                  pixelmonWrapper.setAttack(choices.getFirst().attack, choices.getFirst().targets, mega || dynamax, tera);
++                  participant.setWait(false);
++                  return true;
++               }
++
+                battleController.battleLog()
+                   .onCrash(
+                      new Exception("Invalid attack"),

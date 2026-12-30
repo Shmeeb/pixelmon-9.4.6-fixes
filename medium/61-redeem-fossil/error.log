@@ -1,0 +1,21 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight), logged 21 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.IllegalStateException: PlayerStatisticIncrementEvent cannot be triggered asynchronously from another thread.
+	at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:584)
+	at org.bukkit.craftbukkit.v1_21_R1.event.CraftEventFactory.handleStatisticsIncrease(CraftEventFactory.java:1568)
+	at net.minecraft.stats.StatsCounter.handler$bfd000$arclight$statsIncl(StatsCounter.java:525)
+	at net.minecraft.stats.StatsCounter.increment(StatsCounter.java:17)
+	at net.minecraft.server.level.ServerPlayer.awardStat(ServerPlayer.java:1327)
+	at net.minecraft.world.entity.player.Player.awardStat(Player.java:1490)
+	at net.minecraft.world.entity.player.Player.awardStat(Player.java:1482)
+	at com.pixelmonmod.pixelmon.listener.PixelmonStatisticsPixelmonListener.onFossilRevived(PixelmonStatisticsPixelmonListener.java:1177)
+	at net.neoforged.bus.SubscribeEventListener.invoke(SubscribeEventListener.java:50)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at com.pixelmonmod.pixelmon.command.impl.RedeemFossilCommand.lambda$execute$1(RedeemFossilCommand.java:81)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)

@@ -1,0 +1,16 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "p_304441_" is null
+	at net.minecraft.network.chat.contents.PlainTextContents.create(PlainTextContents.java:54)
+	at net.minecraft.network.chat.Component.literal(Component.java:225)
+	at com.pixelmonmod.pixelmon.battles.raids.dynamax.strategy.start.DynamaxBattleStartStrategy.getAllies(DynamaxBattleStartStrategy.java:116)
+	at com.pixelmonmod.pixelmon.battles.raids.dynamax.strategy.start.DynamaxBattleStartStrategy.start(DynamaxBattleStartStrategy.java:47)
+	at com.pixelmonmod.pixelmon.battles.raids.data.RaidData.startRaid(RaidData.java:413)
+	at com.pixelmonmod.pixelmon.battles.raids.data.RaidData.onUpdate(RaidData.java:391)
+	at com.pixelmonmod.pixelmon.entities.DenEntity.tick(DenEntity.java:600)
+	at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774)
+	at net.minecraft.world.level.Level.guardEntityTick(Level.java:576)
+	at net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420)
+	at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:54)

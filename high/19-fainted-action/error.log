@@ -1,0 +1,19 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.copy()" because "switchingTo" is null
+	at com.pixelmonmod.pixelmon.battles.controller.log.action.type.SwitchAction.<init>(SwitchAction.java:13)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.lambda$switchThisTurn$14(PixelmonWrapper.java:2235)
+	at com.pixelmonmod.pixelmon.battles.controller.log.BattleLog.logEvent(BattleLog.java:71)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.switchThisTurn(PixelmonWrapper.java:2235)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.switchThisTurn(StandardBattleController.java:1453)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.updateTurnZero(StandardBattleController.java:707)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:628)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:566)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)

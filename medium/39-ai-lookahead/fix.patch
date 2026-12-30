@@ -1,0 +1,108 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/ability/abilities/EmergencyExit.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/ability/abilities/EmergencyExit.java
+@@ -42,10 +42,12 @@ private void handleSwitch(PixelmonWrapper user, PixelmonWrapper target) {
+             target.getBattleController().sendToAll("pixelmon.effect.escape", new Object[]{target.getNickname()});
+             target.setUpSwitchMove();
+             if (targetParticipant.isPlayer()) {
+-               NetworkHelper.sendPacket(
+-                  new EnforcedSwitchTask(target.getBattleController().getPositionOfPokemon(target, targetParticipant), target.nextSwitchIsMove),
+-                  target.getPlayerOwner()
+-               );
++               if (!target.getBattleController().disableCommunication()) {
++                  NetworkHelper.sendPacket(
++                     new EnforcedSwitchTask(target.getBattleController().getPositionOfPokemon(target, targetParticipant), target.nextSwitchIsMove),
++                     target.getPlayerOwner()
++                  );
++               }
+             } else {
+                target.getBattleController().switchPokemon(target.getPokemonUUID(), target.getBattleAI().value().getNextSwitch(target), true);
+             }
+--- a/com/pixelmonmod/pixelmon/items/heldItems/EjectPackItem.java
++++ b/com/pixelmonmod/pixelmon/items/heldItems/EjectPackItem.java
+@@ -42,9 +42,11 @@ private void setUpSwitch(PixelmonWrapper target) {
+    private void handleSwitching(PixelmonWrapper itemHolder, BattleParticipant itemHolderParticipant) {
+       this.setUpSwitch(itemHolder);
+       if (itemHolderParticipant.isPlayer()) {
+-         NetworkHelper.sendPacket(
+-            new EnforcedSwitchTask(itemHolder.getBattleController().getPositionOfPokemon(itemHolder, itemHolderParticipant), true), itemHolder.getPlayerOwner()
+-         );
++         if (!itemHolder.getBattleController().disableCommunication()) {
++            NetworkHelper.sendPacket(
++               new EnforcedSwitchTask(itemHolder.getBattleController().getPositionOfPokemon(itemHolder, itemHolderParticipant), true), itemHolder.getPlayerOwner()
++            );
++         }
+       } else {
+          itemHolder.getBattleController().switchPokemon(itemHolder.getPokemonUUID(), itemHolder.getBattleAI().value().getNextSwitch(itemHolder), true);
+       }
+--- a/com/pixelmonmod/pixelmon/api/pokemon/ability/abilities/Illusion.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/ability/abilities/Illusion.java
+@@ -116,7 +116,7 @@ private void updateOpponents(BattleParticipant participant) {
+    }
+ 
+    private void updateOwner(PixelmonWrapper pokemon) {
+-      if (pokemon.getBattleController() != null) {
++      if (pokemon.getBattleController() != null && !pokemon.getBattleController().isSimulatedBattle()) {
+          NetworkHelper.sendPacket(new SetPokemonBattleDataPacket(PixelmonClientData.convertToGUI(pokemon.getTeamPokemon()), false), pokemon.getPlayerOwner());
+          pokemon.getBattleController()
+             .spectators()
+@@ -138,14 +138,6 @@ public void applySwitchOutEffect(PixelmonWrapper oldPokemon) {
+       }
+    }
+ 
+-   @Override
+-   public void applyEndOfBattleEffect(PixelmonWrapper pokemon) {
+-      ServerPlayer player = pokemon.getPlayerOwner();
+-      if (player != null) {
+-         this.updateOwner(pokemon);
+-      }
+-   }
+-
+    @Override
+    public boolean needNewInstance() {
+       return true;
+--- a/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
++++ b/com/pixelmonmod/pixelmon/battles/controller/participants/PixelmonWrapper.java
+@@ -2662,7 +2662,7 @@ public void setTemporaryMoveset(Moveset moveset) {
+    @Override
+    public void markDirty(EnumUpdateType... dataTypes) {
+       super.markDirty(dataTypes);
+-      if (this.participant != null && this.participant.getPlayer() != null) {
++      if (this.boundToWorld && this.participant != null && this.participant.getPlayer() != null) {
+          if (this.participant.isPlayer()) {
+             for (EnumUpdateType dataType : dataTypes) {
+                if (dataType == EnumUpdateType.Moveset) {
+--- a/com/pixelmonmod/pixelmon/PixelmonEventHandler.java
++++ b/com/pixelmonmod/pixelmon/PixelmonEventHandler.java
+@@ -264,6 +264,10 @@ public void onHeldItemChanged(HeldItemChangedEvent.Post event) {
+             }
+          }
+ 
++         if (newFormx.equals(event.getPokemon().getForm().getName())) {
++            return;
++         }
++
+          if (Pixelmon.EVENT_BUS
+             .post(new ItemFormChangeEvent.Pre(event.getPlayer(), event.getHeldItem(), event.getPokemon().getOrCreatePixelmon()))
+             .isCanceled()) {
+--- a/com/pixelmonmod/pixelmon/items/HeldItem.java
++++ b/com/pixelmonmod/pixelmon/items/HeldItem.java
+@@ -206,11 +206,19 @@ public List<Holder<Type>> modifyEffectiveTypes(PixelmonWrapper user, PixelmonWra
+    }
+ 
+    public void eatBerry(PixelmonWrapper user) {
++      if (user.getBattleController().simulateMode()) {
++         return;
++      }
++
+       user.getBattleController().getActiveUnfaintedPokemon().forEach(pw -> pw.getBattleAbility().onBerryEaten(pw, user, this));
+       user.eatenBerry = true;
+    }
+ 
+    public void eatBerry(PixelmonWrapper berryEater, PixelmonWrapper itemHolder) {
++      if (berryEater.getBattleController().simulateMode()) {
++         return;
++      }
++
+       berryEater.getBattleController().getActiveUnfaintedPokemon().forEach(pw -> pw.getBattleAbility().onBerryEaten(pw, berryEater, this));
+       berryEater.eatenBerry = true;
+    }

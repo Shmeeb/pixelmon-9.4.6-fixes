@@ -1,0 +1,13 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/ability/abilities/Forewarn.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/ability/abilities/Forewarn.java
+@@ -66,6 +66,10 @@ public void applySwitchInEffect(PixelmonWrapper newPokemon) {
+          }
+       }
+ 
++      if (strongestAttacks.isEmpty()) {
++         return;
++      }
++
+       int r = RandomHelper.getRandomNumberBetween(0, strongestAttacks.size() - 1);
+       Attack warnedAttack = strongestAttacks.get(r);
+       newPokemon.getBattleController()

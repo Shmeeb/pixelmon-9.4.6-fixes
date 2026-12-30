@@ -1,0 +1,17 @@
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.ArrayIndexOutOfBoundsException: Index 39 out of bounds for length 36
+	at java.util.Arrays$ArrayList.set(Arrays.java:4271)
+	at net.minecraft.core.NonNullList.set(NonNullList.java:72)
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.npc.ShopTransactionPacket.sellItem(ShopTransactionPacket.java:178)
+	at com.pixelmonmod.pixelmon.comm.packetHandlers.npc.ShopTransactionPacket.handlePacket(ShopTransactionPacket.java:78)
+	at com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket.lambda$handle$0(AbstractPixelmonPacket.java:27)
+	at net.neoforged.neoforge.network.handling.ServerPayloadContext.enqueueWork(ServerPayloadContext.java:32)
+	at com.pixelmonmod.pixelmon.comm.data.AbstractPixelmonPacket.handle(AbstractPixelmonPacket.java:25)
+	at com.pixelmonmod.pixelmon.comm.PacketRegistry.handlePacket(PacketRegistry.java:775)
+	at net.neoforged.neoforge.network.handling.MainThreadPayloadHandler.lambda$handle$0(MainThreadPayloadHandler.java:16)
+	at net.minecraft.util.thread.BlockableEventLoop.lambda$submitAsync$0(BlockableEventLoop.java:60)
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+	at net.minecraft.server.TickTask.run(TickTask.java:18)

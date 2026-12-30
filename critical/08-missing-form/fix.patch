@@ -1,0 +1,61 @@
+--- a/com/pixelmonmod/pixelmon/api/pokemon/PokemonBase.java
++++ b/com/pixelmonmod/pixelmon/api/pokemon/PokemonBase.java
+@@ -172,20 +172,21 @@ public Species getSpecies() {
+    }
+ 
+    public Stats getForm() {
+-      if (this.form == null) {
+-         this.form = this.getSpecies().getForm(this.formName);
+-         if (this.form == null && this.formName.equalsIgnoreCase("")) {
+-            if (!this.getSpecies().hasForm("base")) {
+-               this.setFormName(this.getSpecies().getFirstForm().getName());
+-               this.form = this.getSpecies().getForm(this.formName);
+-            } else {
+-               this.setFormName("base");
+-               this.form = this.getSpecies().getForm(this.formName);
++      Stats form = this.form;
++      if (form == null) {
++         Species species = this.getSpecies();
++         form = this.formName == null ? null : species.getForm(this.formName);
++         if (form == null) {
++            form = species.hasForm("base") ? species.getForm("base") : species.getFirstForm();
++            if (this.formName == null || this.formName.isEmpty()) {
++               this.setFormName(form.getName());
+             }
+          }
++
++         this.form = form;
+       }
+ 
+-      return this.form;
++      return form;
+    }
+ 
+    public List<Holder<Type>> getTypes() {
+@@ -218,15 +219,22 @@ public GenderProperties getGenderProperties() {
+    }
+ 
+    public PaletteProperties getPalette() {
+-      if (this.palette == null) {
+-         if (this.getGenderProperties() == null) {
++      PaletteProperties palette = this.palette;
++      if (palette == null) {
++         GenderProperties genderProperties = this.getGenderProperties();
++         if (genderProperties == null) {
+             return null;
+          }
+ 
+-         this.palette = this.getGenderProperties().getPalette(this.paletteName);
++         palette = genderProperties.getPalette(this.paletteName);
++         if (palette == null) {
++            palette = genderProperties.getDefaultPalette();
++         }
++
++         this.palette = palette;
+       }
+ 
+-      return this.palette;
++      return palette;
+    }
+ 
+    public boolean hasPalette(String palette) {

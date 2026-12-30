@@ -1,0 +1,23 @@
+--- a/com/pixelmonmod/pixelmon/listener/PixelmonPlayerTracker.java
++++ b/com/pixelmonmod/pixelmon/listener/PixelmonPlayerTracker.java
+@@ -6,6 +6,7 @@
+ import com.pixelmonmod.pixelmon.api.config.PixelmonConfigProxy;
+ import com.pixelmonmod.pixelmon.api.economy.BankAccountProxy;
+ import com.pixelmonmod.pixelmon.api.pokemon.LearnMoveController;
++import com.pixelmonmod.pixelmon.api.storage.PlayerPartyStorage;
+ import com.pixelmonmod.pixelmon.api.storage.StoragePosition;
+ import com.pixelmonmod.pixelmon.api.storage.StorageProxy;
+ import com.pixelmonmod.pixelmon.api.trading.NPCTrades;
+@@ -107,7 +108,11 @@ public static void onPlayerDeath(LivingDeathEvent event) {
+    }
+ 
+    public static void removePlayer(ServerPlayer player, BattleEndCause cause) {
+-      StorageProxy.getPartyNow(player).retrieveAll("Forced");
++      PlayerPartyStorage party = StorageProxy.getPartyNow(player);
++      if (party != null) {
++         party.retrieveAll("Forced");
++      }
++
+       BattleQuery bq = BattleQueryManager.getQuery(player);
+       if (bq != null) {
+          bq.declineQuery(player);

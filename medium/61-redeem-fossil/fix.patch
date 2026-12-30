@@ -1,0 +1,50 @@
+--- a/com/pixelmonmod/pixelmon/command/impl/RedeemFossilCommand.java
++++ b/com/pixelmonmod/pixelmon/command/impl/RedeemFossilCommand.java
+@@ -58,27 +58,30 @@ public void execute(CommandSourceStack sender, String[] args) throws CommandSynt
+                decreaseCount = isGen8Fossil ? Math.min(held.getCount(), heldOffHand.getCount()) : held.getCount();
+             }
+ 
+-            int finalDecreaseCount = decreaseCount;
+             PlayerPartyStorage pps = StorageProxy.getPartyNow(player);
+-            PixelmonCommandUtils.THREAD_POOL.submit(() -> {
+-               for (int i = 0; i < finalDecreaseCount; i++) {
+-                  Pokemon pokemon = PokemonFactory.create(species);
+-                  pokemon.setLevel(1);
+-                  pokemon.setBall(PokeBallRegistry.POKE_BALL.getValueUnsafe());
+-                  pps.add(pokemon);
+-                  Pixelmon.EVENT_BUS.post(new PokemonReceivedEvent(player, pokemon, "Fossil"));
++            int recovered = 0;
++
++            for (int i = 0; i < decreaseCount; i++) {
++               Pokemon pokemon = PokemonFactory.create(species);
++               pokemon.setLevel(1);
++               pokemon.setBall(PokeBallRegistry.POKE_BALL.getValueUnsafe());
++               if (!pps.add(pokemon)) {
++                  break;
++               }
++
++               held.shrink(1);
++               if (isGen8Fossil) {
++                  heldOffHand.shrink(1);
+                }
+-            });
++
++               recovered++;
++               Pixelmon.EVENT_BUS.post(new PokemonReceivedEvent(player, pokemon, "Fossil"));
++            }
++
++            int total = recovered;
+             sender.sendSuccess(
+-               () -> PixelmonCommandUtils.format(
+-                  ChatFormatting.GREEN, "pixelmon.command.redeemfossil.recoveredall", held.getCount(), species.getLocalizedName()
+-               ),
+-               false
++               () -> PixelmonCommandUtils.format(ChatFormatting.GREEN, "pixelmon.command.redeemfossil.recoveredall", total, species.getLocalizedName()), false
+             );
+-            held.shrink(decreaseCount);
+-            if (isGen8Fossil) {
+-               heldOffHand.shrink(decreaseCount);
+-            }
+          }
+       } else {
+          sender.sendSuccess(() -> PixelmonCommandUtils.format(ChatFormatting.RED, "pixelmon.command.general.invalid"), false);

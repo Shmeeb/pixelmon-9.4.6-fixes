@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/ScreenHelper.java
++++ b/com/pixelmonmod/pixelmon/client/gui/ScreenHelper.java
+@@ -1314,7 +1314,7 @@ public static void prepareSmoothDrawing(PoseStack matrix) {
+    }
+ 
+    public static void endSmoothDrawing(PoseStack matrix) {
+-      GL11.glDepthMask(true);
++      RenderSystem.depthMask(true);
+       RenderSystem.enableDepthTest();
+       matrix.popPose();
+       RenderSystem.blendFunc(770, 771);

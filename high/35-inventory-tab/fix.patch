@@ -1,0 +1,54 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/inventory/InventoryDetectionTickHandler.java
++++ b/com/pixelmonmod/pixelmon/client/gui/inventory/InventoryDetectionTickHandler.java
+@@ -1,5 +1,6 @@
+ package com.pixelmonmod.pixelmon.client.gui.inventory;
+ 
++import com.pixelmonmod.pixelmon.client.storage.ClientStorageManager;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+@@ -9,6 +10,10 @@
+ public class InventoryDetectionTickHandler {
+    @SubscribeEvent
+    public void onGuiOpen(Opening event) {
++      if (!ClientStorageManager.isPixelmonServer()) {
++         return;
++      }
++
+       if (event.getScreen() instanceof InventoryScreen && !(event.getScreen() instanceof InventoryPixelmonExtendedScreen)) {
+          event.setNewScreen(new InventoryPixelmonExtendedScreen(Minecraft.getInstance().player));
+       } else if (event.getScreen() instanceof CreativeModeInventoryScreen && !(event.getScreen() instanceof CreativeInventoryExtendedScreen)) {
+--- a/com/pixelmonmod/pixelmon/client/gui/inventory/InventoryPixelmonExtendedScreen.java
++++ b/com/pixelmonmod/pixelmon/client/gui/inventory/InventoryPixelmonExtendedScreen.java
+@@ -93,6 +93,10 @@ private static void selectTab(int tab) {
+ 
+    @Override
+    public void init() {
++      if (selectedTab != -1) {
++         this.resetMissingTab();
++      }
++
+       super.init();
+       this.inventory.initGui();
+       if (selectTab()) {
+@@ -110,6 +114,7 @@ public void resize(Minecraft minecraft, int width, int height) {
+ 
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
++      this.resetMissingTab();
+       if (InventoryPixelmonExtendedScreen.selectedTab != 1) {
+          this.renderBackground(graphics, mouseX, mouseY, partialTicks);
+          this.renderTabs(graphics);
+@@ -156,6 +161,12 @@ protected boolean checkTabHovering(GuiGraphics guiGraphics, SurvivalTab survival
+       }
+    }
+ 
++   private void resetMissingTab() {
++      if (this.getCurrentlySelectedTab() == null) {
++         selectedTab = PixelmonTabs.DEFAULT_TAB.getId();
++      }
++   }
++
+    public SurvivalTab getCurrentlySelectedTab() {
+       for (SurvivalTab survivalTab : PixelmonTabs.getAll()) {
+          if (survivalTab.getId() == selectedTab) {

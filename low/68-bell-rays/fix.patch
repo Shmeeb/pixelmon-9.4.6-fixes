@@ -1,0 +1,28 @@
+--- a/com/pixelmonmod/pixelmon/blocks/tileentity/BellTileEntity.java
++++ b/com/pixelmonmod/pixelmon/blocks/tileentity/BellTileEntity.java
+@@ -60,11 +60,15 @@ public BellTileEntity(BellBlock.Type type, BlockPos p_155229_, BlockState p_1552
+    @Override
+    public CompoundTag getUpdateTag(Provider p_329179_) {
+       CompoundTag tag = this.serializeAttachments(p_329179_);
+-      return tag == null ? new CompoundTag() : tag;
++      tag = tag == null ? new CompoundTag() : tag;
++      tag.putBoolean("BellSpawning", this.spawning);
++      return tag;
+    }
+ 
+    @Override
+    public void handleUpdateTag(CompoundTag tag, Provider holders) {
++      this.spawning = tag.getBoolean("BellSpawning");
++      tag.remove("BellSpawning"); // the rest is read as attachments
+       this.deserializeAttachments(holders, tag);
+    }
+ 
+@@ -99,7 +103,7 @@ public ClientboundBlockEntityDataPacket getUpdatePacket() {
+ 
+    @Override
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, Provider lookup) {
+-      this.deserializeAttachments(lookup, pkt.getTag());
++      this.handleUpdateTag(pkt.getTag(), lookup);
+       this.level.sendBlockUpdated(this.worldPosition, this.level.getBlockState(this.worldPosition), this.level.getBlockState(this.worldPosition), 3);
+    }
+ 

@@ -1,0 +1,10 @@
+==============================================================================
+Pixelmon 9.4.3
+From our test server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot read field "pokeball" because "tile" is null
+	at com.pixelmonmod.pixelmon.blocks.machines.FossilMachineBlock.useItemOn(FossilMachineBlock.java:146)
+	at net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.useItemOn(BlockBehaviour.java:755)
+	at net.minecraft.server.level.ServerPlayerGameMode.useItemOn(ServerPlayerGameMode.java:363)
+	at net.minecraft.server.network.ServerGamePacketListenerImpl.handleUseItemOn(ServerGamePacketListenerImpl.java:1123)
+	at net.minecraft.network.protocol.game.ServerboundUseItemOnPacket.handle(ServerboundUseItemOnPacket.java:42)

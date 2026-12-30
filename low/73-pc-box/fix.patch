@@ -1,0 +1,25 @@
+--- a/com/pixelmonmod/pixelmon/command/impl/PcCommand.java
++++ b/com/pixelmonmod/pixelmon/command/impl/PcCommand.java
+@@ -7,7 +7,10 @@
+ import com.pixelmonmod.pixelmon.api.command.PixelmonCommandUtils;
+ import com.pixelmonmod.pixelmon.api.storage.PCStorage;
+ import com.pixelmonmod.pixelmon.api.storage.StorageProxy;
++import com.pixelmonmod.pixelmon.api.util.helpers.NetworkHelper;
+ import com.pixelmonmod.pixelmon.battles.BattleRegistry;
++import com.pixelmonmod.pixelmon.comm.packetHandlers.clientStorage.newStorage.pc.ClientChangeOpenPCPacket;
++import com.pixelmonmod.pixelmon.comm.packetHandlers.clientStorage.newStorage.pc.ClientSetLastOpenBoxPacket;
+ import com.pixelmonmod.pixelmon.command.PixelCommand;
+ import java.util.List;
+ import java.util.Objects;
+@@ -67,6 +70,11 @@ public void execute(CommandSourceStack sender, String[] args) throws CommandSynt
+          throw PixelmonCommandUtils.getException("pixelmon.command.other.nopermission");
+       } else {
+          pc.setLastBox(box - 1);
++         if (args.length > 0) {
++            NetworkHelper.sendPacket(new ClientChangeOpenPCPacket(pc.getUniqueId()), player);
++            NetworkHelper.sendPacket(new ClientSetLastOpenBoxPacket(player, box - 1), player);
++         }
++
+          pc.open(player);
+       }
+    }

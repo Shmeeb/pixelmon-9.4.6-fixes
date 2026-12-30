@@ -1,0 +1,30 @@
+--- a/com/pixelmonmod/pixelmon/client/gui/egg/EggHatchingScreen.java
++++ b/com/pixelmonmod/pixelmon/client/gui/egg/EggHatchingScreen.java
+@@ -89,12 +89,17 @@ public void tick() {
+ 
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
++      Pokemon pokemon = ClientStorageManager.party().get(this.slot);
++      if (pokemon == null) {
++         this.onClose();
++         return;
++      }
++
+       super.render(graphics, mouseX, mouseY, partialTicks);
+       PoseStack matrix = graphics.pose();
+       matrix.pushPose();
+       matrix.mulPose(QuaternionHelper.fromEuler(partialTicks > 50.0F ? 20.0F : -20.0F, 0.0F, 0.0F, 0.0F));
+       int loop = this.ticks % 301;
+-      Pokemon pokemon = ClientStorageManager.party().get(this.slot);
+       ResourceLocation egg = pokemon.getPalette().getEggSprite(11);
+       if (this.firstSound == null) {
+          this.firstSound = SimpleSoundInstance.forMusic(SoundRegistration.EGG_HYPE.get());
+@@ -158,7 +163,7 @@ public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTi
+             this.lastAngleX = 0.0F;
+             this.complete = true;
+             this.button.setMessage(ANIMATION_COMPLETE);
+-            egg = ClientStorageManager.party().get(this.slot).getSprite();
++            egg = pokemon.getSprite();
+          }
+       }
+ 

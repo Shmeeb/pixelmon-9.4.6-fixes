@@ -1,0 +1,20 @@
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight), logged 6 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "net.minecraft.world.entity.Entity.position()" because "entity" is null
+	at com.pixelmonmod.pixelmon.api.battles.attack.animation.transform.TargetPosition.apply(TargetPosition.java:60)
+	at com.pixelmonmod.pixelmon.api.battles.attack.animation.transform.type.MoveBetweenAnimationTransform.tick(MoveBetweenAnimationTransform.java:70)
+	at com.pixelmonmod.pixelmon.api.battles.animation.action.type.model.ModelBattleAnimationAction.play(ModelBattleAnimationAction.java:109)
+	at com.pixelmonmod.pixelmon.api.battles.animation.runtime.BattleAnimationTimeline.start(BattleAnimationTimeline.java:178)
+	at com.pixelmonmod.pixelmon.api.battles.animation.runtime.BattleAnimationChannelScheduler.startOrHandleConflict(BattleAnimationChannelScheduler.java:62)
+	at com.pixelmonmod.pixelmon.api.battles.animation.runtime.BattleAnimationChannelScheduler.startDueActions(BattleAnimationChannelScheduler.java:52)
+	at com.pixelmonmod.pixelmon.api.battles.animation.runtime.BattleAnimationTimeline.tick(BattleAnimationTimeline.java:139)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.tickAnimations(StandardBattleController.java:596)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:519)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)

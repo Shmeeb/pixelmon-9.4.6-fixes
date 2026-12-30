@@ -1,0 +1,27 @@
+--- a/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/Mimic.java
++++ b/com/pixelmonmod/pixelmon/battles/attacks/specialAttacks/basic/Mimic.java
+@@ -16,6 +16,8 @@ public AttackResult applyEffectDuring(PixelmonWrapper user, PixelmonWrapper targ
+       } else {
+          Moveset originalMoveset = user.getMoveset();
+          if (target.lastAttack != null
++            && !target.lastAttack.isMax
++            && !target.lastAttack.isZ
+             && !target.lastAttack.isAttack(AttackRegistry.CHATTER, AttackRegistry.METRONOME, AttackRegistry.SKETCH, AttackRegistry.STRUGGLE)
+             && !originalMoveset.hasAttack(target.lastAttack)) {
+             Moveset moveset = originalMoveset.copy();
+--- a/com/pixelmonmod/pixelmon/battles/status/Transformed.java
++++ b/com/pixelmonmod/pixelmon/battles/status/Transformed.java
+@@ -70,7 +70,12 @@ public Transformed(PixelmonWrapper user, PixelmonWrapper target) {
+       this.moveset = new Moveset().withPokemon(user);
+ 
+       for (Attack a : target.getMoveset()) {
+-         Attack copy = a.copy();
++         Attack original = a.isMax && a.originalMove != null ? a.originalMove : a;
++         if (this.moveset.hasAttack(original)) {
++            continue;
++         }
++
++         Attack copy = original.copy();
+          copy.setPP(copy.getMaxPP() != 1 ? 5 : 1);
+          copy.overridePPMax(copy.getPP());
+          this.moveset.add(copy);

@@ -1,0 +1,14 @@
+--- a/com/pixelmonmod/pixelmon/command/impl/SpectateCommand.java
++++ b/com/pixelmonmod/pixelmon/command/impl/SpectateCommand.java
+@@ -38,9 +38,9 @@ public void execute(CommandSourceStack sender, String[] args) throws CommandSynt
+          BattleController battle = BattleRegistry.getBattle(player);
+          if (battle == null) {
+             PixelmonCommandUtils.sendMessage(sender, ChatFormatting.RED, this.getUsage(sender));
++         } else {
++            battle.removeSpectator(player);
+          }
+-
+-         battle.removeSpectator(player);
+       } else if (args.length == 1) {
+          ServerPlayer target = PixelmonCommandUtils.requireEntityPlayer(args[0]);
+          if (Objects.equals(target.getUUID(), player.getUUID())) {

@@ -1,0 +1,22 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.attacks.Attack.isAttack(com.pixelmonmod.api.registry.RegistryValue[])" because "attack" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.stats.Moveset.getMove(Moveset.java:650)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.5
+From our live server (NeoForge with Arclight), logged 83 times. Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.attacks.Attack.isAttack(com.pixelmonmod.api.registry.RegistryValue[])" because "attack" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.stats.Moveset.getMove(Moveset.java:648)
+	at com.pixelmonmod.pixelmon.api.pokemon.stats.Moveset.replaceMove(Moveset.java:629)
+	at com.pixelmonmod.pixelmon.entities.pixelmon.interactions.formChanges.HoopaFormChange.execute(HoopaFormChange.java:42)
+	at com.pixelmonmod.pixelmon.entities.pixelmon.interactions.InteractionChangeForm.processInteract(InteractionChangeForm.java:42)
+	at com.pixelmonmod.pixelmon.entities.pixelmon.PixelmonEntity.mobInteract(PixelmonEntity.java:292)
+	at net.minecraft.world.entity.Mob.interact(Mob.java:1235)
+	at net.minecraft.world.entity.player.Player.interactOn(Player.java:1062)
+	at net.minecraft.server.network.ServerGamePacketListenerImpl$1.performInteraction(ServerGamePacketListenerImpl.java:1748)
+	at net.minecraft.server.network.ServerGamePacketListenerImpl$1.onInteraction(ServerGamePacketListenerImpl.java:1582)

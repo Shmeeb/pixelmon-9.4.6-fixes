@@ -1,0 +1,10 @@
+--- a/com/pixelmonmod/pixelmon/command/PixelCommand.java
++++ b/com/pixelmonmod/pixelmon/command/PixelCommand.java
+@@ -118,6 +118,7 @@ private int handleExecution(CommandContext<CommandSourceStack> context, String[]
+          return 0;
+       } catch (Exception var5) {
+          Pixelmon.LOGGER.error("Error executing command: " + this.getName(), var5);
++         context.getSource().sendFailure(Component.translatable("command.failed"));
+          return 0;
+       }
+    }

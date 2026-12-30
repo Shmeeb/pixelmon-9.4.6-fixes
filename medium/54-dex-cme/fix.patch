@@ -1,0 +1,38 @@
+--- a/com/pixelmonmod/pixelmon/api/pokedex/data/DexData.java
++++ b/com/pixelmonmod/pixelmon/api/pokedex/data/DexData.java
+@@ -21,6 +21,7 @@
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Map.Entry;
++import java.util.concurrent.ConcurrentHashMap;
+ import java.util.function.Predicate;
+ import java.util.function.UnaryOperator;
+ import net.minecraft.core.Registry;
+@@ -32,7 +33,7 @@
+ 
+ public abstract class DexData implements PokedexStorage {
+    protected final ResourceKey<Pokedex> pokedexType;
+-   protected Map<PokemonBase, PokedexState> status = new HashMap<>();
++   protected Map<PokemonBase, PokedexState> status = new ConcurrentHashMap<>();
+    protected int seenCount;
+    protected int caughtCount;
+ 
+--- a/com/pixelmonmod/pixelmon/api/pokedex/StoredPokedex.java
++++ b/com/pixelmonmod/pixelmon/api/pokedex/StoredPokedex.java
+@@ -8,6 +8,7 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Map.Entry;
++import java.util.concurrent.ConcurrentHashMap;
+ import net.minecraft.core.RegistryAccess;
+ import net.minecraft.core.Holder.Reference;
+ import net.minecraft.nbt.CompoundTag;
+@@ -17,7 +18,7 @@
+ 
+ public abstract class StoredPokedex implements PokedexStorage {
+    protected final ResourceKey<Pokedex> defaultPokedexKey;
+-   protected final Map<ResourceKey<Pokedex>, PokedexStorage> pokedexes = new HashMap<>();
++   protected final Map<ResourceKey<Pokedex>, PokedexStorage> pokedexes = new ConcurrentHashMap<>();
+ 
+    protected StoredPokedex(ResourceKey<Pokedex> defaultPokedexKey) {
+       this.defaultPokedexKey = defaultPokedexKey;

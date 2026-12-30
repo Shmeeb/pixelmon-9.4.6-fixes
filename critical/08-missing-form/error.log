@@ -1,0 +1,37 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.pokemon.species.Stats.getGenderProperties(com.pixelmonmod.pixelmon.api.pokemon.species.gender.Gender)" because the return value of "com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.getForm()" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.getGenderProperties(PokemonBase.java:344)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.api.pokemon.species.palette.PaletteProperties.isShiny()" because the return value of "com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.getPalette()" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.isShiny(PokemonBase.java:394)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.4
+From a player's crash report (client). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "String.toLowerCase(java.util.Locale)" because "formName" is null
+	at com.pixelmonmod.pixelmon.api.pokemon.species.Species.getForm(Species.java:305)
+	at com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.getForm(PokemonBase.java:245)
+	at com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.getGenderProperties(PokemonBase.java:331)
+	at com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.getPalette(PokemonBase.java:342)
+	at com.pixelmonmod.pixelmon.api.pokemon.Pokemon.getPalette(Pokemon.java:2132)
+	at com.pixelmonmod.pixelmon.api.pokemon.PokemonBase.isPalette(PokemonBase.java:371)
+	at com.pixelmonmod.pixelmon.api.pokemon.Pokemon.checkExtrasData(Pokemon.java:2137)
+	at com.pixelmonmod.pixelmon.api.pokemon.Pokemon.getSprite(Pokemon.java:2120)
+	at com.pixelmonmod.pixelmon.client.gui.pc.PokemonSummaryPCScreen.drawSprite(PokemonSummaryPCScreen.java:263)
+	at com.pixelmonmod.pixelmon.client.gui.pc.PokemonSummaryPCScreen.drawPokemonInfo(PokemonSummaryPCScreen.java:721)
+	at com.pixelmonmod.pixelmon.client.gui.pc.PokemonSummaryPCScreen.render(PokemonSummaryPCScreen.java:171)
+	at com.pixelmonmod.pixelmon.client.gui.pc.PCScreen.render(PCScreen.java:639)
+	at net.minecraft.client.gui.screens.Screen.renderWithTooltip(Screen.java:112)
+	at net.neoforged.neoforge.client.ClientHooks.drawScreenInternal(ClientHooks.java:429)
+	at net.neoforged.neoforge.client.ClientHooks.drawScreen(ClientHooks.java:423)
+	at net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:1092)

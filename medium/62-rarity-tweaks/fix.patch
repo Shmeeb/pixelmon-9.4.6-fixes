@@ -1,0 +1,24 @@
+--- a/com/pixelmonmod/pixelmon/api/spawning/calculators/SelectionAlgorithm.java
++++ b/com/pixelmonmod/pixelmon/api/spawning/calculators/SelectionAlgorithm.java
+@@ -52,8 +52,9 @@ default Map<String, Double> getPercentages(AbstractSpawner spawner, Map<SpawnLoc
+             float rarity = adjustedRarities.get(spawnInfo);
+ 
+             for (RarityTweak rarityTweak : spawner.rarityTweaks) {
++               float previous = rarity;
+                rarity *= rarityTweak.getMultiplier(spawner, spawnInfo, raritySum, rarity);
+-               raritySum += rarity - adjustedRarities.get(spawnInfo);
++               raritySum += rarity - previous;
+             }
+ 
+             adjustedRarities.put(spawnInfo, rarity);
+@@ -147,8 +148,9 @@ default SpawnInfo choose(AbstractSpawner spawner, SpawnLocation spawnLocation, L
+                float rarity = finalRarities.get(spawnInfo);
+ 
+                for (RarityTweak rarityTweak : spawner.rarityTweaks) {
++                  float previous = rarity;
+                   rarity *= rarityTweak.getMultiplier(spawner, spawnInfo, raritySum, rarity);
+-                  raritySum += rarity - finalRarities.get(spawnInfo);
++                  raritySum += rarity - previous;
+                }
+ 
+                finalRarities.put(spawnInfo, rarity);

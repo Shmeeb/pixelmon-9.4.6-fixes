@@ -1,0 +1,11 @@
+--- a/com/pixelmonmod/pixelmon/comm/packetHandlers/entity/npc/SaveToPresetPacket.java
++++ b/com/pixelmonmod/pixelmon/comm/packetHandlers/entity/npc/SaveToPresetPacket.java
+@@ -72,7 +72,7 @@ protected void handlePacket(IPayloadContext context) {
+                try (FileWriter fileWriter = new FileWriter(file)) {
+                   Component fileNameWithLink = Component.literal(file.getName())
+                      .withStyle(ChatFormatting.UNDERLINE)
+-                     .withStyle(style -> style.withClickEvent(new ClickEvent(Action.OPEN_FILE, file.getParent())));
++                     .withStyle(style -> style.withClickEvent(new ClickEvent(Action.COPY_TO_CLIPBOARD, file.getPath())));
+                   new GsonBuilder().setPrettyPrinting().create().toJson(json, fileWriter);
+                   sender.sendSystemMessage(Component.translatable("Preset saved to %s", fileNameWithLink));
+                } catch (Exception var14) {

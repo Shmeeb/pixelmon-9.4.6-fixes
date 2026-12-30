@@ -1,0 +1,46 @@
+--- a/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/EqualInteractionCondition.java
++++ b/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/EqualInteractionCondition.java
+@@ -31,7 +31,7 @@ protected EqualInteractionCondition(DataProvider<Number> first, DataProvider<Num
+          o -> this.first = o
+       );
+       this.variable(
+-         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("second")), this.first),
++         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("second")), this.second),
+          o -> this.second = o
+       );
+    }
+--- a/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/NotEqualInteractionCondition.java
++++ b/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/NotEqualInteractionCondition.java
+@@ -31,7 +31,7 @@ protected NotEqualInteractionCondition(DataProvider<Number> first, DataProvider<
+          o -> this.first = o
+       );
+       this.variable(
+-         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("second")), this.first),
++         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("second")), this.second),
+          o -> this.second = o
+       );
+    }
+--- a/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/InRangeExclusiveInteractionCondition.java
++++ b/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/InRangeExclusiveInteractionCondition.java
+@@ -34,7 +34,7 @@ protected InRangeExclusiveInteractionCondition(DataProvider<Number> min, DataPro
+          o -> this.min = o
+       );
+       this.variable(
+-         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("max.value")), this.min),
++         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("max.value")), this.max),
+          o -> this.max = o
+       );
+       this.variable(
+--- a/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/GreaterThanInteractionCondition.java
++++ b/com/pixelmonmod/pixelmon/api/npc/interaction/condition/type/math/GreaterThanInteractionCondition.java
+@@ -30,8 +30,8 @@ protected GreaterThanInteractionCondition(DataProvider<Number> min, DataProvider
+          o -> this.min = o
+       );
+       this.variable(
+-         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("value")), this.min),
+-         o -> this.min = o
++         DataProviderInputType.of(Number.class, Component.translatable("pixelmon.dataprovider.int").append(Component.translatable("value")), this.value),
++         o -> this.value = o
+       );
+    }
+ 

@@ -1,0 +1,35 @@
+==============================================================================
+Pixelmon 9.4.6, unmodified, on NeoForge 21.1.264 with no other content mods
+From a test mod that set up this exact case. The mod's own frames are left out.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.controller.log.SingleInstanceMoveResult.getAttackResult()" because "this.lastResult" is null
+	at com.pixelmonmod.pixelmon.battles.attacks.specialAttacks.basic.DragonDarts.applyEffectStart(DragonDarts.java:116)
+	(called from the test mod)
+
+==============================================================================
+Pixelmon 9.4.4
+From our live server (NeoForge with Arclight). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.NullPointerException: Cannot invoke "com.pixelmonmod.pixelmon.battles.controller.log.SingleInstanceMoveResult.getAttackResult()" because "this.lastResult" is null
+	at com.pixelmonmod.pixelmon.battles.attacks.specialAttacks.basic.DragonDarts.applyEffectStart(DragonDarts.java:116)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.use(Attack.java:479)
+	at com.pixelmonmod.pixelmon.battles.attacks.Attack.use(Attack.java:387)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAIBase.weightOffensiveMove(BattleAIBase.java:173)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAIBase.getWeightedOffensiveChoices(BattleAIBase.java:238)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAI.getWeightedOffensiveChoices(BattleAI.java:115)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.TacticalAI.getWeightedAttackChoices(TacticalAI.java:80)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.type.TacticalAI.getNextMove(TacticalAI.java:42)
+	at com.pixelmonmod.pixelmon.battles.controller.ai.BattleAI.getNextMove(BattleAI.java:65)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.getMove(BattleParticipant.java:421)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.chooseMove(PixelmonWrapper.java:1062)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper.selectAIAction(PixelmonWrapper.java:1012)
+	at com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant.selectAction(BattleParticipant.java:650)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.doTurnLogic(StandardBattleController.java:611)
+	at com.pixelmonmod.pixelmon.battles.controller.StandardBattleController.update(StandardBattleController.java:566)
+	at com.pixelmonmod.pixelmon.battles.controller.MultiLaneBattleController.update(MultiLaneBattleController.java:312)
+	at com.pixelmonmod.pixelmon.battles.BattleRegistry.updateBattles(BattleRegistry.java:220)
+	at com.pixelmonmod.pixelmon.battles.BattleTickHandler.tickStart(BattleTickHandler.java:14)
+	at net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033)
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943)

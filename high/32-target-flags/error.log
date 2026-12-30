@@ -1,0 +1,13 @@
+==============================================================================
+Pixelmon 9.4.4
+From a player's crash report (client). Frames from other mods are left out, and line numbers are from that version.
+==============================================================================
+java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at com.pixelmonmod.pixelmon.client.gui.battles.BattleScreen.setTargeting(BattleScreen.java:681)
+	at com.pixelmonmod.pixelmon.client.gui.battles.battleScreens.ChooseAttack.renderMoveButtonsAndTargeting(ChooseAttack.java:161)
+	at com.pixelmonmod.pixelmon.client.gui.battles.battleScreens.ChooseAttack.render(ChooseAttack.java:98)
+	at com.pixelmonmod.pixelmon.client.gui.battles.BattleScreen.render(BattleScreen.java:404)
+	at net.minecraft.client.gui.screens.Screen.renderWithTooltip(Screen.java:112)
+	at net.neoforged.neoforge.client.ClientHooks.drawScreenInternal(ClientHooks.java:429)
+	at net.neoforged.neoforge.client.ClientHooks.drawScreen(ClientHooks.java:423)
+	at net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:1092)
